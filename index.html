@@ -1075,6 +1075,103 @@ body:not(.fromStory) #side:not(.expanded) .quickShow,body.fromStory #side:not(.e
 }
 
 
+</style><style>
+
+@media screen{
+#main[data-view=voice] .head{align-items:center;gap:.5rem;flex-wrap:nowrap}
+#main[data-view=voice] .head .acts{width:auto}
+#main[data-view=voice] .head .seg{font-size:15px;flex:none}
+#main[data-view=voice] .head .seg button{min-width:0;padding-inline:1rem}
+.voiceGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+#main .voiceGrid .chat{height:auto;padding:0;min-height:0;overflow:hidden;border-radius:1.25rem}
+.soundPanel{text-align:center;color:#fff;padding:.65rem 1.25rem 1.23rem;background:radial-gradient(ellipse at 50% 70%,#146860,#073b3c 82%);position:relative}
+.soundPanel strong{display:block;font:650 1.12rem/1.75 'Sanad Kufi'}
+.soundPanel small{display:block;color:#d0e6dd;margin:.25rem auto 0;max-width:31em;font-size:.87rem}
+.audioTools,.soundRow,.recordRow,.soundWave,#main .voiceGrid .askExamples button{display:flex;align-items:center;gap:.6rem}
+.audioTools{justify-content:space-between;color:#d0e6dd;font-size:13px}
+.audioTools button,.soundRow button,.cancelVoice{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;padding:.35rem .15rem;min-height:42px}
+.audioTools button:first-child{color:#ffe0a7;font-weight:600}
+.audioTools .glyph,.soundRow .glyph{width:1.25em}
+.cancelVoice{padding-inline:1.6rem;color:#ffdc9a}
+.recordRow{justify-content:center;gap:1.7rem;margin:1.25rem 0 1.55rem}
+.soundWave{gap:4px}
+.soundWave:last-child{transform:scaleX(-1)}
+.soundWave i{display:block;width:3px;border-radius:2px;background:#8ddccb;opacity:.68}
+.soundWave i:nth-child(-n+3){opacity:.33}
+.recording .soundWave i{animation:soundMotion .66s ease-in-out infinite alternate}
+@keyframes soundMotion{0%{transform:scaleY(.55)}100%{transform:scaleY(1.26)}}
+#main .voiceGrid .micb{width:5rem;height:5rem;color:#073b3c;background:#ffd491;border:1px solid #ffe3b6;box-shadow:0 0 0 8px #f6d89724,0 0 0 17px #ffd4910d}
+#main .voiceGrid .micb[aria-pressed=true]{background:#fff3d9;color:#9c3422}
+#main .voiceGrid .micb .glyph{width:2.2rem;height:2.2rem}
+.recording .micb .glyph{fill:currentColor}
+#main .voiceGrid .hasChat:not(:has(.recording)) .micb{height:3.5rem;width:3.5rem}
+.hasChat .recordRow{margin:.7rem 0 .9rem}
+.hasChat .soundPanel strong{font-size:1rem}
+#hearing{overflow-wrap:anywhere;margin:.4rem 0;color:#fff6e2}
+#voiceNote{padding:.72rem 1rem;background:#fff4df;color:#714611;font-size:14px;line-height:1.7}
+#main .voiceGrid #msgs{min-height:0;max-height:clamp(250px,42dvh,37rem);padding:1rem;gap:.9rem}
+#main .voiceGrid .msg{padding:.85rem 1.02rem .14rem;max-width:95%;line-height:1.76;white-space:normal;align-self:flex-start;border-radius:.92rem .92rem .35rem .92rem;background:#ebf4ef}
+#main .voiceGrid .msg.me{align-self:flex-end;border-radius:.92rem .92rem .92rem .35rem;background:#0a4845}
+#main .voiceGrid .msg .acts{gap:.45rem}
+#main .voiceGrid .msg .btn{font-size:14px;padding:.4rem .66rem;min-height:39px}
+.soundRow{font-size:13px;color:#176357;gap:1rem;flex-wrap:wrap}
+.me .soundRow{color:#c1ded5;justify-content:end}
+#main .voiceGrid #ask{padding:1.05rem;gap:.65rem}
+#main .voiceGrid #ask input{min-height:46px;background:#f6f9f6;border-radius:.72rem;color:#163e3c;font-size:16px}
+#main .voiceGrid #ask .btn{min-height:46px}
+#main .voiceGrid .askExamples{padding:.92rem 1.27rem .35rem}
+#main .voiceGrid .askExamples h2{font-size:1.05rem;margin:.1rem 0 .68rem}
+#main .voiceGrid .askExamples button{width:100%;border-top:1px solid var(--line);padding:.79rem 0;justify-content:space-between;color:#135d55;font-weight:550;min-height:48px}
+.askExamples .glyph{width:1rem;opacity:.65}
+#main .voiceGrid .askExamples button:hover{color:#126759;background:#f6faf7}
+#soundForm .chk{display:flex;align-items:center;gap:.7rem;min-height:44px}
+#soundForm input[type=checkbox]{height:20px;width:20px;min-height:20px;accent-color:var(--act)}
+#soundForm small{font-size:14px}
+}
+@media screen and (max-width:800px){
+.voiceGrid{grid-template-columns:minmax(0,1fr)}
+#main[data-view=voice] .head .seg button{font-size:14px;padding-inline:.92rem}
+#main .voiceGrid .soundPanel{padding:.2rem 1rem 1rem}
+#main .voiceGrid .soundPanel small{font-size:12.5px;line-height:1.65}
+#main .voiceGrid .recordRow{gap:1.35rem;margin:1rem 0 1.22rem}
+#main .voiceGrid .hasChat .recordRow{margin:.55rem 0 .9rem}
+#main .voiceGrid .micb{width:4.5rem;height:4.5rem}
+#main .voiceGrid .micb .glyph{width:1.98rem;height:1.98rem}
+.soundWave{gap:3px}
+#main .voiceGrid #msgs{max-height:clamp(208px,36dvh,28rem);padding:.86rem}
+#main .voiceGrid .msg{max-width:100%;font-size:15px;padding:.7rem .8rem 0}
+#main .voiceGrid .msg .btn{font-size:13px}
+#main .voiceGrid #ask{padding:.9rem}
+#main .voiceGrid #ask input{padding-inline:.72rem}
+#main .voiceGrid .askExamples button{font-size:15px}
+}
+@media screen and (max-width:365px){
+#main[data-view=voice] .head .seg button{padding-inline:.5rem;font-size:13px}
+#main[data-view=voice] .head h1{font-size:1.22rem}
+#main .voiceGrid #ask .glyph{display:none}
+.audioTools{font-size:12px}
+}
+
+
+@media screen{
+#main #voiceNote .btn{display:flex;margin:.45rem 0 0;font-size:14px}
+#main .voiceGrid button:focus-visible{outline-offset:-2px}
+#main .voiceGrid .soundPanel .micb:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#main .voiceGrid .micb:disabled{opacity:.66}
+#main .voiceGrid .msg .acts{flex-wrap:wrap}
+#main .voiceGrid .msg .soundRow{gap:.7rem}
+#main .voiceGrid .msg{max-height:none}
+}
+@media screen and (max-height:490px) and (max-width:1000px){
+#main .voiceGrid .recordRow{margin:.25rem 0 .32rem}
+#main .voiceGrid .micb{width:46px;height:46px}
+#main .voiceGrid .soundPanel{padding-bottom:.48rem}
+#main .voiceGrid .soundPanel small{max-width:50rem}
+#main .voiceGrid #msgs{max-height:45dvh;min-height:0}
+#main .voiceGrid #ask{padding:.6rem}
+}
+
+
 </style></head><body><div id="story" hidden></div>
 <aside id="side"><button class="brand" data-a="dock:brief" aria-label="سَنَد، الموجز">سَنَد</button><span class="city">بلدية عين زارة<small>نسخة تجريبية</small></span><button class="finder" aria-label="بحث" data-a="searchPanel"></button><button data-a="story" class="quickShow">العرض</button><button class="backStory" data-a="story">العودة للعرض</button><button aria-label="إغلاق القائمة" class="drawer" aria-expanded="false" aria-controls="nav" data-a="dismiss">×</button><div class="muni">بلدية عين زارة</div><nav id="nav" aria-label="الصفحات"></nav>
 <div class="side-foot"><button data-a="story">العرض التقديمي</button><button id="startTour" data-a="startTour">جولة في المنصة</button><button data-a="reset">إعادة ضبط التجربة</button><button data-a="share">رمز الهاتف</button></div></aside>
@@ -1199,12 +1296,6 @@ projects(){
  <div class="grid stretch"><section class="card"><h2>مراحل المشروع</h2>${p.s.map((s,i)=>`<div class="row"><div><b>${ar(i+1)}. ${s[0]}</b><small>${S.proj===0&&i===1&&S.exec>1?'أُرفق كشف محدّث مع محضر المعاينة':s[1]}</small></div>${S.proj===0&&i===1&&S.exec>1?tag(S.exec===2?'بانتظار الإرسال':'بانتظار نتيجة الدراسة','ok'):tag(s[2],s[3])}</div>`).join('')}</section>
  <section class="card dark"><h2>قبل اتخاذ قرار مالي</h2><p>اطلب من الإدارة المالية بياناً معتمداً بالمخصصات والالتزامات والمدفوعات، وحدّد تاريخ البيان.</p><p>لا يمكن حساب الرصيد المتاح حالياً.</p>${b?'<div class="note good">طُلب البيان من الإدارة المالية. لم يصل ردّ بعد.</div>':''}<div class="acts">${b?'':btn('طلب بيان مالي','bill')}${S.proj===0?btn('مستندات المشروع','docs','soft'):''}</div></section></div>`},
 
-voice(){
- const Q=S.lang==='ly'?['على من الدور في ملف التصريف؟','شن صار في تصريف الميّة في القطاع الشرقي؟','اعتمدوا مبلغ الـ٤٨٠ ألف؟','شن المتأخّر اليوم؟','شن صار في الإنارة؟','شن عندي غدوة؟','شن قرارات المجلس؟','شن التكليفات المتأخرة؟','شن العوائق؟']:['من المسؤول عن الخطوة التالية في ملف التصريف؟','أين وصل ملف تصريف مياه القطاع الشرقي؟','هل اعتُمد مبلغ ٤٨٠ ألف دينار؟','ما المعاملات المتأخرة؟','هل وصل كتاب الإنارة؟','ما اجتماع الغد؟','ما قرارات المجلس؟','ما التكليفات المتأخرة؟','ما عوائق التنفيذ؟'];
- return head('اسأل سَنَد','جرّب سؤالاً مكتوباً أو محاكاة صوتية دون تسجيل.',`<span class="sub">لغة الردّ</span><div class="seg"><button data-a="lang:ly" aria-pressed="${S.lang==='ly'}">بالليبية</button><button data-a="lang:fs" aria-pressed="${S.lang==='fs'}">بالفصحى</button></div>`)+
- `<div class="grid"><section class="card chat"><div class="msgs" id="msgs" aria-live="polite">${S.chat.length||S.listening?'':'<div class="msg">'+(S.lang==='ly'?'صباح الخير سيادة العميد. شن تبي تعرف؟':'صباح الخير سيادة العميد. ما الذي تودّ معرفته؟')+'</div>'}${S.chat.map(m=>`<div class="msg ${m.me?'me':''}">${m.t}${m.a?`<div class="acts">${m.a}</div>`:''}</div>`).join('')}${S.listening?`<div class="msg me"><div class="wave" aria-label="يستمع">${Array.from({length:22},(_,i)=>`<i style="animation-delay:-${(i*137%70)/100}s"></i>`).join('')}</div></div>`:''}</div>
- <form class="mic" id="ask"><button type="button" class="micb" data-a="mic" aria-label="محاكاة سؤال صوتي" ${S.off?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input name="q" type="text" autocomplete="off" aria-label="اكتب سؤالك" placeholder="${S.off?'المساعد متوقف حتى يعود الاتصال':'اكتب سؤالك هنا'}" ${S.off?'disabled':''}><button class="btn" ${S.off?'disabled':''}>إرسال</button></form></section>
- <div class="stack"><section class="card dark"><h2>أسئلة جاهزة للتجربة</h2><div class="acts">${Q.map(q=>btn(q,'say:'+q,'soft',S.off?'disabled':'')).join('')}</div></section><section class="card"><h2>المصادر المتاحة لك</h2><div class="row"><div><b>طلب استكمال الدراسة الفنية</b><small>الوارد ٨٢١، الصفحة الأولى</small></div>${btn('عرض النص','doc:rep','soft')}</div><div class="row"><div><b>التقدير الأولي</b><small>الصادر ٤١٧، الصفحة الثانية</small></div>${btn('عرض النص','doc:est','soft')}</div><p class="sub" style="margin-top:.6rem">لا ينفّذ المساعد أي إجراء. كل قرار يُراجع ويُعتمد في شاشة مراجعة القرارات.</p></section></div></div>`},
 
 pulse(){
  const t=PULSE[S.topic],mx=Math.max(...t.w),D=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','آخر يوم'],v=S.visit[S.topic];
@@ -1250,7 +1341,7 @@ const TOUR=[
  ['mail','في أكتوبر، سجّل موظف الصادر الكتاب ومرفقه، ثم وثّق تسليم المظروف للمندوب. جرّب مسح الصفحتين.','[data-a=scan],[data-a=mailOk],[data-a=mailOut]',()=>S.mtab='reg'],
  ['match','قارن كتابَي ٢٠٢٥ و٢٠٢٦. اختر كتاب التصريف وأكّد الربط لتتمكّن من اعتماد التكليف لاحقاً.','[data-a=link]'],
  ['trail','افتح إشعار ٢٢ أكتوبر. نعرف تاريخ الإحالة، لكن متى استلمت الإدارة الفنية الكتاب؟','.tl'],
- ['voice','جرّب السؤال عن تصريف المياه باللهجة الليبية، ثم افتح المستند الذي استند إليه الجواب.','.micb'],
+ ['voice','اضغط على الميكروفون أو اكتب سؤالك عن تصريف المياه، ثم افتح مستند الإجابة.','.micb'],
  ['projects','الـ٤٨٠ ألف دينار تقدير أولي. افتح مستندات المشروع للاطّلاع على المرفق.','.stats',()=>S.proj=0],
  ['decide','قارن الخيارين وراجع نص التكليف. يمكنك اعتماده في المحاكاة أو تأجيله مع تسجيل السبب.','[data-a=approve]',()=>S.dec='water'],
  ['trail','بعد اعتماد التكليف يمكنك محاكاة الاستلام وإرفاق المستندات وإرسال الكشف. يبقى الملف مفتوحاً بانتظار نتيجة الدراسة.','[data-a=exec]'],
@@ -1284,7 +1375,7 @@ function render(top){
   t.innerHTML=`<span class="n">${ar(n+1)} من ${ar(TOUR.length)}</span><p>${on?T[1]:'خرجت من مسار العرض. يمكنك العودة إلى الخطوة نفسها.'}</p>${on?`<button class="q" data-a="step:${n-1}" ${n?'':'disabled'}>السابق</button>${n<TOUR.length-1?btn('التالي','step:'+(n+1)):btn('إنهاء العرض','endTour')}`:btn('العودة إلى العرض','step:'+n)}<button class="q" data-a="endTour">إخفاء</button>`;
   if(on){const h=$(T[2],m);if(h){h.classList.add('hot');if(top)h.scrollIntoView({block:'nearest'})}}}
  $('#startTour').hidden=S.tour>=0;
- const c=$('#msgs');if(c)c.scrollTop=c.scrollHeight;
+ const c=$('#msgs');if(c){c.scrollTop=c.scrollHeight;const last=c.lastElementChild;if(last&&last.offsetHeight>c.clientHeight)c.scrollTop+=last.getBoundingClientRect().top-c.getBoundingClientRect().top-10}
 }
 let tt;const toast=x=>{const e=D.open?$('#notice',D):$('#toast');e.textContent=x;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
 const D=$('#dlg');
@@ -1292,39 +1383,6 @@ const open_=(t,h)=>{D.innerHTML=`<div class="dh"><h2 id="dt">${t}</h2><button cl
 const closeD=()=>D.open&&D.close();
 
 /* المساعد */
-function reply(q){
- const n=norm(q),ly=S.lang==='ly',L=(a,b)=>ly?a:b;
- const src=btn('الوارد ٨٢١','doc:rep','soft');
- const has=(...w)=>w.some(x=>n.includes(norm(x)));
- if(has('على من الدور','من المسؤول','الخطوة التالية','شن المطلوب','شن باقي','شن الخطوة','شن الخطوه')){
-   const f=fileRow(FILES[0],0),approved=S.st.water==='ok';
-   const next=approved?waterStatus(ly):S.review?L('الردّ عند مسؤول السجل للمراجعة.','أحال موظف الوارد الردّ إلى مسؤول السجل للمراجعة.'):!S.linked?L('موظف الوارد لازم يتأكّد إن الردّ يخصّ كتاب التصريف ٤١٧.','يراجع موظف الوارد الردّ ٨٢١ ويتحقّق من مطابقته لكتاب التصريف ٤١٧.'):S.st.water==='hold'?L('القرار مؤجّل. تقدر تراجع سبب التأجيل في السجل.','أجّل العميد القرار. يظهر السبب في سجل القرار.'):L('الدور على العميد يراجع تكليف مكتب المشروعات. موعد ١٥ ديسمبر ما زال مقترح.','يراجع العميد تكليف مكتب المشروعات. ما زال موعد ١٥ ديسمبر مقترحاً.');
-   return {t:next+(approved?' '+L('الدور توا على ','المسؤول عن الخطوة التالية هو ')+f[4]+'.':''),a:btn(!S.linked?'مراجعة المطابقة':approved?'فتح مسار المعاملة':'مراجعة التكليف',!S.linked?'go:match':approved?'go:trail':'go:decide:water')+src}
- }
- if(has('القطاع الشرقي','الشرقيه','821','تصريف مياه الأمطار')&&!has('فلوس','مبلغ','ميزاني','480','تمويل','اعتماد مالي'))return S.linked?{t:L('وصلنا الردّ يوم ١٠ ديسمبر. يبّوا كشف كميات محدّث باش يكمّلوا الدراسة. ','وصل ردّ الإدارة الفنية يوم ١٠ ديسمبر. طلبت كشف كميات محدّثاً لاستكمال الدراسة. ')+(S.st.water==='ok'?waterStatus(ly):S.st.water==='hold'?L('أجّلت القرار. تبي تراجع السبب؟','أجّلتم القرار. هل تودّون مراجعة السبب؟'):L('تبي نجهّز لك مسوّدة تكليف؟','هل أجهّز مسوّدة تكليف؟')),a:(S.st.water==='ok'?btn('متابعة التنفيذ','go:trail'):btn(S.st.water==='hold'?'مراجعة القرار':L('إيه، جهّزها','نعم، جهّزها'),'go:decide:water'))+src}:{t:L('وصلنا ردّ يوم ١٠ ديسمبر، والأرجح إنه على كتابنا ٤١٧. لكن موظف الوارد مازال ما أكّدش الربط.','وصل ردّ يوم ١٠ ديسمبر، ويُرجَّح أنه على كتابنا ٤١٧، لكن موظف الوارد لم يؤكد الربط بعد.'),a:btn('مراجعة المطابقة','go:match')+src};
- if(has('فلوس','اعتماد مالي','اعتمد','مبلغ','ميزاني','480','قداش','تمويل'))return{t:L('المبلغ تقدير أوّلي بـ٤٨٠ ألف دينار. ما لقيتش في الملف ما يثبت إنهم اعتمدوه.','مبلغ ٤٨٠ ألف دينار تقدير أولي. لم أجد في الملفات المتاحة ما يثبت اعتماده.'),a:btn('عرض التقدير','doc:est','soft')+btn('فتح المشروع','go:projects:0','soft')};
- if(has('متاخر','تاخر'))return{t:L('عندك '+ar(lateCount())+' معاملات فات موعد متابعتها. أقدمها ملف حدود السوق الشعبي، وموعده كان ٢٤ نوفمبر.','تجاوزت '+ar(lateCount())+' معاملات موعد المتابعة. أقدمها ملف حدود السوق الشعبي، وكان موعده ٢٤ نوفمبر.'),a:btn('عرض المتأخر','files:late','soft')};
- if(has('اناره','الضي','الضو','كهرب','488'))return{t:L('بعثنا الكتاب من ١٢ يوم، وما جاناش ما يثبت إنهم استلموه. نقترح إن مكتب الصادر يراجع كشف المندوب ويتصل بالجهة.','خرج الكتاب قبل ١٢ يوماً ولم يصل إثبات استلام. أقترح أن يراجع مكتب الصادر كشف المندوب ويتصل بالجهة.'),a:btn('فتح القرار','go:decide:light','soft')};
- if(has('مدارس','مدرسه','452'))return{t:L('تقدير الصيانة موجود، لكن ينقصه بيان بند الصرف من المالية.','يوجد تقدير للصيانة، لكن ينقصه بيان بند الصرف من الإدارة المالية.'),a:btn('فتح القرار','go:decide:school','soft')};
- if(has('417'))return {t:L('تقصد كتاب التصريف لسنة ٢٠٢٦ وإلّا كتاب الإنارة لسنة ٢٠٢٥؟','هل تقصدون كتاب التصريف لسنة ٢٠٢٦ أم كتاب الإنارة لسنة ٢٠٢٥؟'),a:btn('تصريف المياه','say:القطاع الشرقي')+btn('إنارة الشوارع','doc:old','soft')};
- if(has('ميه','مياه','تصريف','مطر','امطار','ماء'))return{t:L('تقصد القطاع الشرقي وإلّا مشروع ثاني؟','هل تقصد القطاع الشرقي أم مشروعاً آخر؟'),a:btn('القطاع الشرقي','say:القطاع الشرقي')+btn(L('مشروع ثاني','مشروع آخر'),'say:مشروع ثاني','soft')};
- if(has('مشروع ثاني','اخر'))return{t:L('تقدر تختاره من صفحة المشروعات.','يمكنكم اختياره من صفحة المشروعات.'),a:btn('فتح المشروعات','go:projects:0','soft')};
- return{t:'هذه نسخة تجريبية تجيب عن أسئلة محددة: التصريف، والتمويل، والمتأخر، والإنارة، والمدارس.'};
-}
-function say(q,voice){if(S.off||S.listening||S.replying)return;
- const seq=S.request=(S.request||0)+1;
- const ans=()=>{S.chat.push({me:1,t:esc(q)});S.replying=true;render();if(compact.matches&&S.page==='voice')$('.chat').scrollIntoView({block:'nearest'});later(()=>{
- if(seq!==S.request)return;
- S.replying=false;S.chat.push(reply(q));if(!S.off&&S.page==='voice'){
- const typing=document.activeElement===$('#ask input');
- if(typing){
- const m=S.chat.at(-1);$('#msgs .waitMsg')?.remove();
- $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg">${m.t}${m.a?`<div class="acts">${m.a}</div>`:''}</div>`);
- $('#msgs').scrollTop=$('#msgs').scrollHeight;$('#main').querySelectorAll('#ask button,[data-a^="say:"]').forEach(b=>b.disabled=false)
- }else render()
- }
- },500)};
- if(voice){const voicePage=S.page;S.listening=true;render();later(()=>{if(seq!==S.request)return;S.listening=false;if(S.page!==voicePage)return;ans()},1250)}else ans()}
 
 function approve(k){const d=DEC[k],o=d.o[S.opt[k]];S.text[k]=S.text[k]??o[3];S.st[k]='ok';logOffice('اعتماد تكليف '+d.name);if(k==='water')S.exec=0;else delete O()[k];S.log.unshift({k,t:'اعتماد: '+o[0],r:'العميد، '+d.owner+'، '+d.due+'، سبب التكليف هو '+d.why+' نص التكليف المعتمد «'+S.text[k]+'»',d:'١٣ ديسمبر'})}
 const voidOk=k=>{if(S.st[k]==='ok'){S.st[k]='';logOffice('إلغاء اعتماد تكليف '+DEC[k].name);if(k==='water')S.exec=0;else delete O()[k];S.log.unshift({k,t:'إلغاء الاعتماد السابق',r:'تغيّر النص أو الخيار بعد الموافقة',d:'١٣ ديسمبر'});return true}};
@@ -1334,13 +1392,13 @@ function fold(){ $('.shell').inert=false; $('#side').classList.remove('expanded'
 const A={
  menu(){const v=$('#side').classList.toggle('expanded');$('.drawer').setAttribute('aria-expanded',String(v))},
  story(){fold();S.tour=-1;render();showStory(current)},
- go(p,x){closeD();$('#hits').hidden=true;if(S.page==='voice'&&p!=='voice'&&S.listening){S.request++;S.listening=false}if(x!==undefined){if(p==='decide')S.dec=x;if(p==='projects')S.proj=+x;if(p==='map'){S.pin=+x;S.layers.rep=true}if(p==='pulse')S.topic=x}if(p==='tasks')O().filter='all';if(p==='council')O().pf='all';if(p==='risks')O().delayFilter='all';S.page=p;fold();render(true);$('#main').focus()},
+ go(p,x){closeD();$('#hits').hidden=true;if(x!==undefined){if(p==='decide')S.dec=x;if(p==='projects')S.proj=+x;if(p==='map'){S.pin=+x;S.layers.rep=true}if(p==='pulse')S.topic=x}if(p==='tasks')O().filter='all';if(p==='council')O().pf='all';if(p==='risks')O().delayFilter='all';S.page=p;fold();render(true);$('#main').focus()},
  step(n){step(+n)},startTour(){fold();step(0)},endTour(){S.tour=-1;render()},
  reset(){fold();open_('إعادة ضبط التجربة','<p>ستعود الملفات والتكليفات والقرارات والمحادثات إلى حالتها الأولى في هذا النموذج.</p><div class="acts">'+btn('إعادة البداية','doReset')+btn('إلغاء','close_','soft')+'</div>')},
  doReset(){timers.forEach(clearTimeout);timers=[];S=fresh();$('#q').value='';closeD();render(true);toast('عاد العرض إلى بدايته')},
  close_(){closeD()},
- net(){S.off=!S.off;S.listening=false;S.request=(S.request||0)+1;
- if(S.replying){S.replying=false;S.chat.push({t:'توقّف الردّ لانقطاع الاتصال. أعد السؤال عند عودة الاتصال.'})}render();toast(S.off?'محاكاة انقطاع الإنترنت':'عاد الاتصال. راجع القيود المحفوظة قبل مزامنتها')},
+ net(){S.off=!S.off;
+render();toast(S.off?'محاكاة انقطاع الإنترنت':'عاد الاتصال. راجع القيود المحفوظة قبل مزامنتها')},
  offInfo(){open_('كيف يستمر العمل؟',steps([['حفظ مشفّر مؤقت','تُحفظ الصور والقيود على الجهاز حتى يعود الاتصال.'],['دفتر طوارئ مرقّم','يستمر القيد اليدوي بأرقام محجوزة مسبقاً إذا تعطلت الأجهزة.'],['مطابقة ثنائية','يراجع موظفان القيود بعد عودة الاتصال لمنع الازدواج.']]))},
  files(k){const l=k==='late';open_(l?'المعاملات المتأخرة':'المعاملات المفتوحة',(l?'':'<p class="sub">أمثلة من أصل ٤٢ معاملة.</p>')+table(FILES.filter(f=>!l||f[6])))},
  file(i){const f=FILES[i];open_(f[1],`<div class="meta"><div><small>الصادر</small><b>${f[0]}</b></div><div><small>الجهة</small>${f[2]}</div><div><small>المسؤول</small>${S.own[f[0]]||f[4]}</div><div><small>الموعد</small>${f[5]}</div></div><div class="note">آخر إجراء: ${f[3]}</div><p class="sub">الملف التفصيلي في هذا العرض متاح للكتاب ٤١٧ فقط.</p>${btn('فتح الكتاب ٤١٧','go:trail','soft')}`)},
@@ -1362,7 +1420,7 @@ const A={
  close(){open_('يبقى ملف المشروع مفتوحاً','<p>إرسال الكشف أنجز مهمة واحدة. ما زال الملف يحتاج إلى:</p>'+steps([['نتيجة الدراسة الفنية','لم تصل من الإدارة الفنية بعد.'],['قرار التمويل','يبقى اعتماد التمويل قراراً مستقلاً.'],['مراجعة مسؤول الملف','يتحقق من الطلبات الباقية قبل الإقفال.']]))},
  cardOut(){open_('بطاقة تسليم معاملة مفتوحة',`<h3>سلسلة المراجع</h3><p>سُجّل الصادر ٤١٧ في ١١ أكتوبر، وخرج يوم ١٢ أكتوبر ضمن الكشف ٥٣، البند ٨. استلمته الوزارة في ١٥ أكتوبر حسب الوصل ١١٢، وأحالته يوم ٢٢ أكتوبر بالإشعار ٧٣.</p><h3>آخر مستند</h3><p>الوارد ٨٢١ يوم ١٠ ديسمبر. ${S.linked?'تأكد الربط يوم ١٣ ديسمبر.':'الربط بانتظار التأكيد.'}</p><h3>ما بقي على المكتب</h3><p>${S.st.water==='ok'?waterStatus():!S.linked?'مراجعة الردّ والتأكد من مطابقته للكتاب الأصلي.':S.st.water==='hold'?'مراجعة سبب التأجيل.':'عرض مسوّدة التكليف على العميد.'}</p><h3>حدود القرار</h3><p>لا يُقفل الملف بمجرد إرسال الكشف، ويبقى اعتماد التمويل قراراً مستقلاً.</p><div class="noprint">${btn('طباعة','doPrint')}</div>`)},
  proj(i){S.proj=+i;render(true)},bill(){S.bill[S.proj]=1;logOffice('طلب بيان مالي لمشروع '+PROJ[S.proj].t);render();toast('طُلب البيان من الإدارة المالية')},
- lang(l){S.lang=l;render()},mic(){say(S.chat.length?(S.chat.some(m=>m.t.includes('الفلوس'))?(S.chat.some(m=>m.me&&m.t.includes('المتأخر'))?'شن صار في الإنارة؟':'شن المتأخر اليوم؟'):S.chat.some(m=>m.me&&m.t==='القطاع الشرقي')?'اعتمدولنا الفلوس؟':S.chat[S.chat.length-1].t.includes('تقصد')?'القطاع الشرقي':'شن صار في موضوع الميّة؟'):'شن صار في موضوع الميّة؟',true)},
+ lang(l){S.lang=l;render()},
  say(q){say(q)},
  topic(k){S.topic=k;render()},visit(){S.visit[S.topic]=1;logOffice('طلب معاينة ميدانية، '+PULSE[S.topic].t);render();toast('طُلبت معاينة ميدانية')},visitPin(){S.visit[PINS[S.pin][4]]=1;logOffice('طلب معاينة ميدانية، '+PINS[S.pin][0]);render();toast('طُلبت معاينة ميدانية')},
  sources(){open_('حالة المصادر',[['بلاغات البلدية المباشرة',1],['مركز الشكاوى',1],['صفحة البلدية العامة',1],['نموذج البلاغ الإلكتروني',1],['قناة محلية مرخّصة أولى',0],['قناة محلية مرخّصة ثانية',0]].map(x=>`<div class="row"><b>${x[0]}</b>${tag(x[1]?'يعمل، ٠٨:١٥':'متوقف',x[1]?'ok':'rd')}</div>`).join('')+'<div class="note warn">قد ينخفض عدد البلاغات بسبب توقّف مصدرين. لا تُقارن الأيام مباشرة حتى تعود المصادر.</div>')},
@@ -1386,7 +1444,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.layer){
  else if(t.id==='draft'){const k=S.dec;if(voidOk(k)){render();toast('تغيّر النص، ويلزم اعتماد جديد')}}});
 document.addEventListener('input',e=>{if(e.target.matches('#ask input'))S.question=e.target.value;
  if(e.target.id==='draft')S.text[S.dec]=e.target.value;if(e.target.id==='q')find(e.target.value)});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ask'){const v=e.target.q.value.trim();if(v&&!S.replying&&!S.listening&&!S.off){S.question='';say(v)}}if(e.target.id==='holdf'){if(!e.target.r.value.trim()){toast('اكتب سبب التأجيل');e.target.r.focus();return}const k=S.dec;S.st[k]='hold';logOffice('تأجيل قرار '+DEC[k].name);S.log.unshift({k,t:'تأجيل القرار',r:'السبب: '+e.target.r.value,d:'١٣ ديسمبر'});closeD();render();toast('أُجّل القرار وحُفظ السبب')}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ask'){const v=e.target.q.value.trim();if(v&&!S.listening&&!S.off){S.question='';say(v)}}if(e.target.id==='holdf'){if(!e.target.r.value.trim()){toast('اكتب سبب التأجيل');e.target.r.focus();return}const k=S.dec;S.st[k]='hold';logOffice('تأجيل قرار '+DEC[k].name);S.log.unshift({k,t:'تأجيل القرار',r:'السبب: '+e.target.r.value,d:'١٣ ديسمبر'});closeD();render();toast('أُجّل القرار وحُفظ السبب')}});
 function find(v){const h=$('#hits'),q=norm(v).replace(/\s*\/\s*/g,'/');if(!q){h.hidden=true;return}
  const I=[...FILES.map((f,i)=>['الصادر '+f[0],f[1],f[7]?'go:'+f[7]:'file:'+i]),['الصادر ٤١٧ / ٢٠٢٥','إنارة الشوارع، مقفل','doc:old'],['الوارد ٨٢١ / ٢٠٢٦','ردّ الإدارة الفنية ف / ٩٦، تصريف المياه','go:match'],['مشروع ٣١','تصريف مياه القطاع الشرقي','go:projects:0']];
  const r=I.filter(x=>norm(x[0]+' '+x[1]).replace(/\s*\/\s*/g,'/').includes(q)).slice(0,6);
@@ -1559,18 +1617,7 @@ Object.assign(A,{
  fixFlag(id){const x=findFlag(id);if(!x)return;O()[id==='lamp'?'receipt':'finance']=true;logOffice('تأكيد '+(id==='lamp'?'وصل الاستلام رقم ١٢٤':'البيان المالي رقم ٢٩')+' ورفع عائق '+x.title);closeD();render();toast('حُدّث الموجز بعد رفع العائق')}
 });
 
-const baseReply=reply;
-reply=function(q){
- const n=norm(q),ly=S.lang==='ly';
- if(n.includes('مجلس')&&n.includes('اجتماع'))return {t:meetings[1].date+'، لمتابعة قرارات المجلس البلدي.',a:btn('تجهيز الاجتماع','meet:1')};
- if(/اجتماع|غدوه|غدا/.test(n))return {t:ly?'عندك اجتماع مع وزارة الحكم المحلي غدوة الساعة ١٠. تبي نجهّز لك المذكرة؟':'اجتماع وزارة الحكم المحلي غداً في العاشرة صباحاً. يمكنكم اختيار الموضوعات وتجهيز المذكرة.',a:btn('تجهيز الاجتماع','meet:0')};
- if(n.includes('مجلس')&&!n.includes('اجتماع'))return{t:'اكتمل تنفيذ '+ar(finished())+' من '+ar(policies.length)+' قرارات. '+policies.filter(p=>policyTask(p)?.status!==4).map(p=>p.title).join('، '),a:btn('عرض القرارات','listPolicy:open')};
- if(/تعطل|عوايق|عوائق|واقف|معطل/.test(n))return{t:'عدد العوائق المفتوحة '+ar(flags().length)+'. '+esc(flags()[0]?.reason||''),a:btn('مراجعة العوائق','go:risks')};
- if(n.includes('تكليف'))return{t:summaryItems()[0][1],a:btn('عرض التكليفات','listTask:'+(n.includes('متاخر')?'late':'all'))};
- if(O().receipt&&/اناره|الضو|كهرب|الضي|488/.test(n))return{t:'ورد الوصل ١٢٤ يوم ١٣ ديسمبر ويثبت استلام الكتاب ٤٨٨ يوم ٣ ديسمبر.',a:btn('فتح المشروع','go:projects:1')};
- if(O().finance&&/مدارس|مدرسه|452/.test(n))return{t:'ورد بيان البند والسنة. لم يثبت اعتماد مبلغ الصيانة.',a:btn('فتح المشروع','go:projects:2')};
- return baseReply(q)
-};
+
 const prevFind=find;
 find=function(v){
  prevFind(v);const q=norm(v);if(!q)return;
@@ -1675,18 +1722,8 @@ function stylePage(m,pg){
  kpis.querySelectorAll('.kpi').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',icon(['tasks','clock','council','risks'][i])));
  $('.spot',desk).setAttribute('aria-live','polite');
  }
- if(pg==='voice'){
- const busy=S.replying||S.listening;
- $('#ask input').value=S.question||'';
- if(S.replying)$('#msgs').insertAdjacentHTML('beforeend','<div class="msg waitMsg">جارٍ مراجعة الملف…</div>');
- if(busy)m.querySelectorAll('#ask button,[data-a^="say:"]').forEach(b=>b.disabled=true);
- if(!S.chat.length&&!S.listening){
- const sample=document.createElement('div');sample.className='suggestions';
- const choices=m.querySelectorAll('[data-a^="say:"]');
- for(const i of [0,5,7])sample.appendChild(choices[i].cloneNode(true));
- $('#msgs').after(sample)
- }
- }
+ if(pg==='voice')reader?.getVoices();
+
 }
 const menuBase=A.menu;
 function dismissSearch(){
@@ -1768,7 +1805,7 @@ A.askPriority=id=>{
  const x=findFlag(id);
  if(!x)return A.go('voice');
  const ly=S.lang==='ly';
- S.chat.push({me:1,t:esc((ly?'شن سبب تعطّل ':'ما سبب تعطّل ')+x.title+'؟')});
+ S.context={type:'risk',id};S.chat.push({me:1,t:esc((ly?'شن سبب تعطّل ':'ما سبب تعطّل ')+x.title+'؟')});
  S.chat.push({t:esc(x.reason)+' '+(ly?'المتابعة عند ':'الجهة المسؤولة هي ')+esc(x.who)+'. '+(ly?'نقترح ':'الإجراء المقترح هو ')+esc(x.ask)+'.',a:btn('مراجعة العائق','risk:'+x.id)+(x.ev?btn('عرض المصدر',x.ev,'soft'):'')});
  A.go('voice')
 };
@@ -1782,6 +1819,452 @@ $('#main').addEventListener('touchend',e=>{
  const [x,y]=swipeOrigin,t=e.changedTouches[0],dx=t.clientX-x;swipeOrigin=null;
  if(Math.abs(dx)>56&&Math.abs(dx)>2*Math.abs(t.clientY-y))A.priority(dx>0?1:-1)
 },{passive:true});
+
+
+/* Small, local intent classifier. Labels describe queries, never the answer.
+   Train nearest neighbours on Arabic word and character TF-IDF features. */
+const SanadQA=(()=>{
+ const examples={
+ brief:'موجز اليوم|عطيني ملخص اليوم|شن عندي اليوم|شن اهم حاجه اليوم|بشن نبدا اليوم|شن عندنا توا|شن فيه جديد اليوم|اولويات اليوم|نبذة عن الوضع',
+ tasks:'شن التكليفات المتاخرة|كم مهمة عندي|شن عندي تكاليف متعطلة|كم عدد المهام المنجزة|شن مطلوب من مكتب الخدمات|عطيني المهام المفتوحه|كم تكليف يستنى المراجعه|توجيهات العميد|التكليفات قيد التنفيذ|شن المهام اللي فات وقتها|تكليف جديد',
+ late:'شن المتاخر اليوم|شن اللي فات موعده|شن عندنا متاخرات|شن تأخر علينا|شن المعاملات المتاخرة|شن المراسلات اللي فات موعدها|قداش من كتاب متأخر|شن الملفات المتعطله|اقدم معاملة',
+ risk:'شن اللي معطلنا|شن واقف علينا|شن العوائق|شن اللي معطل الشغل|وين التعطيل|عطيني اسباب التاخير|شن المشاكل اللي واقفه|عوائق التنفيذ|شن واقف في البلدية',
+ meeting:'شن عندي غدوة|شن عندي غدوا|بكرة شن عندنا|مواعيدي|شن جدول اعمالي|موعد الجلسة الجاية|مع من الاجتماع الجاي|امتى بنجتمع|شن بنناقش مع الوزارة|مذكرة الاجتماع|اجتماع المجلس|شن اتفقنا عليه في الاجتماع',
+ council:'قرارات المجلس|شن نفذنا من قرارات المجلس|شن قرر المجلس البلدي|محضر الجلسة|شن انجز المجلس|قداش من قرار كمل|قرارات المجلس البلدي اللي ما تنفذتش',
+ decisions:'شن ينتظر توقيعي|شن نبي نعتمد اليوم|شن القرارات اللي تستنى فيا|شن نوقع|شن بقى عليا نعتمد|شن محتاج موافقتي|شن اجلنا|قرارات العميد',
+ water:'شن صار في تصريف الميه|وين وصل تصريف المطر|مياه الامطار|تصريف مياه الامطار|شن قصة القطاع الشرقي|مشروع الصرف|على من الدور في ملف التصريف|رد الاداره الفنية|شن صار في كشف الكميات|شن يبو منا الادارة الفنية|مشروع المية|تصريف المي|شن صار في تصريف الماي',
+ light:'شن صار في الضي|شن صار في الانارة|ضو الشوارع|هل وصل كتاب الاناره|شن صار في الضو|إنارة الطريق|وين وصل موضوع الاضاءة|شن صار في الكهربا|وصل الاستلام متاع الانارة',
+ school:'صيانة المدارس|تقدير المدارس|شن صار في المدارس|بند الصرف للصيانة|شن ردت المالية على المدارس',
+ funds:'شن صار في التمويل|قداش كلف المشروع|شن الميزانيه|شن قيمة التقدير|شن المبلغ|اعتمدوا الفلوس|قداش صرفنا|هل اعتمد المبلغ|مصروفات المشروع|شن المدفوع والرصيد|اعتماد مالي|معتمد ولا|اعتمدوه|شن قيمته|قيمه المشروع|الميزانيه',
+ pulse:'شن اكثر شكوى|شن يقولوا الناس|شن البلاغات اليوم|تجمع مياه في الشوارع|عدد الشكاوي|شن يشكوا المواطنين|نبض البلدية|اكثر موضوع متداول|شن مشكلة الزبالة|بلاغات النظافة|شن بلاغات الضي',
+ handover:'شن بنسلم للعميد الجديد|شن وضع التسليم والاستلام|كم ملف بلا مسؤول|شن الملفات اللي ما عندهاش مسؤول|شن الملفات من غير مسؤول|ملفات مش مسندة|شن باقي في التسليم',
+ files:'كم معاملة مفتوحة|شن الكتب المفتوحة|سجل المراسلات|كم عندنا معاملات|سجل الصادر',
+ projects:'شن المشاريع اللي عندنا|المشروعات والميزانية|شن مشاريع البلدية|قائمة المشاريع',
+ history:'شن درنا اليوم|شن اخر اجراء درناه|سجل الاجراءات|شن صار في الجلسة هذي'
+ };
+ const clean=x=>norm(String(x).normalize('NFKC')).replace(/[ـً-ٰٟ]/g,'').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064a0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ const ignore=new Set(clean('شن شنهو شنو شنهي شني شنه شنوا شنيا في على من و هل ما ماذا اللي الي توا تو حاليًا كيف هكي فيه وين اين قداش كم بقداش شن صار وضع مكتب موضوع متاع بخصوص نبي نعرف يا سند لو سمحت يا ريت عطيني قوللي قولي احكيلي اخبرني ممكن عندي عندنا لي هو هي عليها عليه اليوم رقم عدد تفاصيل بدي اكثر اخر جديد ملف ملفات كتاب حاجه عطني بقولك فيه بيش مازال امتى متى شكون مين شنيا نبيك نبي منك نقدر').split(' '));
+ const terms=s=>clean(s).split(' ').filter(w=>w&&!ignore.has(w)).map(w=>w.replace(/^وال|^بال|^لل|^ال/,'')).filter(w=>w.length>1&&!ignore.has(w));
+ const features=s=>{
+ const bag=new Set();
+ for(const w of terms(s)){bag.add('='+w);let z='^'+w+'$';for(let i=2;i<z.length;i++)bag.add(z.slice(i-2,i+1))}
+ return [...bag]
+ };
+ const corpus=Object.entries(examples).flatMap(([label,qs])=>qs.split('|').map(q=>({label,keys:features(q)})));
+ const df=new Map();for(const {keys} of corpus)for(const k of keys)df.set(k,(df.get(k)||0)+1);
+ const vector=keys=>{
+ const x=new Map();let mag=0;
+ for(const k of keys){const v=Math.log((corpus.length+1)/(1+(df.get(k)||0)))*(k[0]==='='?1.75:1);x.set(k,v);mag+=v*v}
+ for(const [k,v] of x)x.set(k,v/Math.sqrt(mag));return x
+ };
+ for(const row of corpus)row.emb=vector(row.keys);
+ function classify(q){
+ const x=vector(features(q)),votes={};
+ const top=corpus.map(r=>[r.label,r.keys.reduce((a,k)=>a+(x.get(k)||0)*r.emb.get(k),0)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ if(top[0][1]<.46)return '';
+ for(const [key,w] of top)votes[key]=(votes[key]||0)+w**3;
+ const best=Object.keys(votes).sort((a,b)=>votes[b]-votes[a]);
+ return votes[best[0]]>1.12*(votes[best[1]]||0)?best[0]:''
+ }
+ function spoken(q){
+ let s=clean(q).replace(/(\d)\s+(?=\d\b)/g,'$1').replace(/(\d)\s+(?=\d\b)/g,'$1');
+ const forms=[
+ ['417','اربعمائه وسبعه عشر|اربعمئه وسبعه عشر|اربعميه وسبعتاش|اربعمية وسبعتاشر|اربعه واحد سبعه'],
+ ['821','ثمانمائه وواحد وعشرون|ثمانمائه وواحد وعشرين|ثمانميه وواحد وعشرين|تمنميه وواحد وعشرين|ثمانيه اثنين واحد'],
+ ['480','اربعميه وثمانين|اربعميه وثمانون|اربعمائه وثمانون|اربعمائه وثمانين|اربعميه وتمانين|اربعمئه وثمانين'],
+ ['488','اربعميه وثمانيه وثمانين|اربعمائه وثمانيه وثمانون|اربعه ثمانيه ثمانيه'],
+ ['71','واحد وسبعين|واحد وسبعون'],['72','اثنين وسبعين|اثنان وسبعون'],['31','واحد وثلاثين|واحد وثلاثون'],['26','سته وعشرين|سته وعشرون'],['24','اربعه وعشرين|اربعه وعشرون'],['21','واحد وعشرين|واحد وعشرون']];
+ for(const [num,names] of forms)for(const name of names.split('|'))s=s.replace(clean(name),num);
+ return s
+ }
+ function answer(q){
+ const n=spoken(q).replace(/\b24 ساعه/g,'يوم').replace(/تسريف/g,'تصريف'),ly=S.lang==='ly',L=(a,b)=>ly?a:b;
+ const out=(t,links=[],ctx=null)=>({t:esc(String(t)),a:links.map(([name,act])=>btn(esc(name),act,'soft')).join(''),ctx});
+ const miss=()=>out(L('ما لقيتش معلومة مؤكّدة على هالسؤال في بيانات التجربة. جرّب اسم الملف أو رقمه.','لم أجد في بيانات التجربة ما يؤكّد الإجابة. اذكر اسم الملف أو رقمه.'),[['موجز العميد','go:brief']]);
+ const tasks=allTasks(),issues=flags(),prev=S.context||{},key=classify(n);
+ const has=re=>re.test(n),late=has(/متاخر|فات موعد|فات وقت|تاخر|فاتو|فوت|تجاوز|متاخرات|المتاخرين/);
+ const finance=has(/فلوس|ميزاني|تقدير اولي|مبلغ|تمويل|صرفنا|مدفوع|كلف|تكلف|دينار|480|رصيد|اعتماد مالي|معتمد ولا|اعتمدوه|شن قيمته|قيمه المشروع|الميزانيه/)||key==='funds';
+ const meeting=has(/اجتماع|نجتمع|جتماع|بنجتمع|جدول اعمال|جلسه المجلس|المواعيد|مع الوزاره غد|غدو|بكره|الغد|غدا|مذكره/)||key==='meeting';
+ const report=has(/بلاغ|شكاو|شكوي|اشارات|الناس|مواطن|نبض|متداول|يشتك|يشكو/);
+ const taskWord=has(/تكليف|تكاليف المكتب|تكاليف اللي|المهام|مهام|مهمه|مسودات/);
+ const policyWord=has(/قرار|مجلس/);
+ const isProject=has(/مشروع|مشاريع/);
+ const following=has(/علي من|علي مين|الدور|شن باقي|وبعدين|شن المطلوب|شن الخطو|مسوول|امتي|موعده|موعدها|شن دليلك|المصدر|علاش|وين وصل|شن صار فيه|شن وضعه|شن وضعها|شن حالته|شن ردوا|شن السبب|من يتابع|شكون يتابع|شن صار توا|وبالنسبه له|متابعته|شن اسمه|من ماسكه|من ماسكها|المستند|شن ناقص|شن صار بعدها|شن صار فيها|شن بنناقش|شن محاوره|جدول الاعمال/);
+ if(!n)return miss();
+ if(has(/^(من |ومن |مين |شكون |وشكون )?(هو )?(ال)?مسوول( عليه| عليها| عن الملف| عن المتابعه| علي الملف| توا)?$/)&&!prev.type)return out('عن أيّ ملف تسأل؟ اذكر اسم الموضوع أو رقم الكتاب.',[['ملف التصريف','say:على من الدور في ملف التصريف'],['ملف الإنارة','say:وين وصل كتاب الإنارة']]);
+ if(/^(السلام عليكم|اهلا|سلام|مرحبا|صباح الخير|صباح النور|هلا|شن حالك|كيف حالك|مسا الخير|مساء الخير)( يا سند)?$/.test(n))return out(L('أهلاً سيادة العميد. تبي نراجعوا مهام اليوم أو اجتماع غدوة؟','أهلاً سيادة العميد. هل نراجع مهام اليوم أم اجتماع الغد؟'),[['مهام اليوم','say:شن عندي اليوم'],['اجتماع الغد','say:شن عندي غدوة']]);
+ if(has(/^(?:يا سند )?(?:اعتمد |الغ |ابعث |ابعت |ارسل |حول |احذف |كلف |سجل لي |نفذ |ديرلي تكليف|وافق علي|اقفل |عدل |وقع )/))return out('المساعد للقراءة فقط. راجع الإجراء واعتمده بنفسك من الشاشة المختصة.',[['التكليفات','go:tasks'],['مراجعة القرارات','go:decide']]);
+ if(has(/كم عمر|من (هو )?(ال)?عميد|اسم (ال)?عميد|اسم (ال)?رييس|رواتب|هاتف|الجوال|تعداد|رقم الجوال|اسم المقاول|عنوان المقاول|الرصيد البنكي|طقس|سعر الدولار|رواتب|مرتب|رقم هاتف|تلفون|كلمه مرور|حساب مصرفي|درجه الحراره|نتيجه المباراه/))return miss();
+ const nums=(n.match(/\d+/g)||[]).map(Number),ref=nums.find(v=>v!==2025&&v!==2026&&v!==2027);
+ const hasYear=nums.includes(2025)||nums.includes(2026);
+ const byTitle=(records,get)=>{
+ const words=terms(n);
+ const scored=records.map(r=>{const ts=terms(get(r)),hits=[...new Set(ts.filter(w=>words.includes(w)))];return [r,hits.length,ts.length]}).filter(x=>x[1]>=2||x[1]===1&&x[2]===1).sort((a,b)=>b[1]-a[1]);
+ return scored.length&&scored[0][1]!==scored[1]?.[1]?scored[0][0]:null
+ };
+ const taskInfo=t=>{
+ if(!t)return miss();
+ const reason=issues.find(x=>x.id==='late'+t.id);
+ const when=shortDay(t.due);
+ return out(t.title+'، '+phases[t.status]+'. '+L('عند ','المسؤول هو ')+t.unit+'، '+(t.status?'الموعد ':'الموعد المقترح ')+when+'. '+(reason?reason.reason:t.bridge?waterStatus(ly):t.evidence?'إفادة المكتب «'+t.evidence+'»':(t.history[0]||'')),[['تفاصيل التكليف','task:'+t.id],...(t.code.startsWith('c')?[['قرار المجلس','policy:'+t.code.slice(1)]]:[])],{type:'task',id:t.id})
+ };
+ const policyInfo=p=>{
+ if(!p)return miss();
+ const t=policyTask(p);
+ return out('القرار '+ar(p.id)+' بشأن '+p.title+'. '+p.text+' '+units[p.by]+'، الموعد '+ar(p.due)+' ديسمبر. '+(t?'التكليف '+phases[t.status]+(overdue(t)?' وتجاوز موعده.':'.'):L('ما زال ما صدرش تكليف.','لم يصدر تكليف بعد.')),[['القرار '+ar(p.id),'policy:'+p.id],['المحضر','policyDoc:'+p.id],...(t?[['التكليف','task:'+t.id]]:[])],{type:'policy',id:p.id})
+ };
+ const fileInfo=i=>{
+ if(i<0||!FILES[i])return miss();
+ const f=fileRow(FILES[i],i),owner=S.own[f[0]]||f[4],ctx={type:'file',id:i};
+ if(!i){
+ const status=S.st.water==='ok'?waterStatus(ly):S.review?L('الردّ عند مسؤول السجل للمراجعة.','أُحيل الردّ إلى مسؤول السجل للمراجعة.'):!S.linked?L('ما زال موظف الوارد يراجع الربط مع الصادر ٤١٧ لسنة ٢٠٢٦.','لم يؤكّد موظف الوارد بعد مطابقة الردّ مع الصادر ٤١٧ لسنة ٢٠٢٦.'):S.st.water==='hold'?'القرار مؤجّل.':L('تأكّد الربط، وتوا نستنّوا في اعتماد التكليف.','تأكّد الربط وبقي اعتماد التكليف.');
+ if(has(/استلم|استلام|احاله|احالت|امتي وصل للوزار|متي وصل للوزار/))return out('استلمت الوزارة الكتاب يوم '+EV[2][0]+' وأحالته للإدارة الفنية يوم '+EV[3][0]+'. لا يوجد وصل مستقل يحدّد متى استلمته الإدارة.',[['وصل الوزارة','ev:2'],['إشعار الإحالة','ev:3']],ctx);
+ return out(L('ردّ الإدارة الفنية وصل يوم ','وصل ردّ الإدارة الفنية يوم ')+EV[4][0]+L('، يبّوا كشف كميات محدّث. ','، وطلبت كشف كميات محدّثاً. ')+status+' '+L('الدور على ','المتابعة لدى ')+owner+'. '+(f[5]!=='لم يُحدّد'?'الموعد '+f[5]+'.':''),[['الوارد ٨٢١','doc:rep'],['مسار ٤١٧','go:trail'],...(!S.linked?[['المطابقة','go:match']]:[])],ctx)
+ }
+ return out(f[1]+'، الصادر '+f[0]+'. '+f[3]+'. '+(owner==='بلا مسؤول'?L('ما تعيّنش مسؤول للملف','لم يُحدَّد مسؤول للملف'):L('المتابعة عند ','المتابعة لدى ')+owner)+'. الموعد '+f[5]+'.'+(f[6]?' تجاوز موعد المتابعة.':''),[[i<3?'ملف المشروع':'بطاقة المعاملة',i<3?'go:projects:'+i:'file:'+i],...(i<3?[['المستند','evidence:'+(i===1?'light':'school')]]:[])],ctx)
+ };
+ const projectInfo=i=>{
+ const p=PROJ[i];if(!p)return miss();
+ return out(p.t+'. '+(i===0?L('الـ'+p.e+' دينار تقدير أوّلي. ما فيش في الملف ما يثبت اعتماد المبلغ أو صرفه.','مبلغ '+p.e+' دينار تقدير أولي. لا يوجد مستند يثبت اعتماد المبلغ أو صرفه.'):'التقدير '+p.e+'، الاعتماد '+p.a+'، والمدفوع '+p.p+'. '+(i===2&&O().finance?'ورد بيان البند والسنة فقط.':''))+(S.bill[i]?' طُلب بيان مالي من الإدارة المالية.':''),[['المشروع '+p.n,'go:projects:'+i],...(i===0?[['مرفق التقدير','doc:est']]:[])],{type:'project',id:i})
+ };
+ const topic=has(/تصريف|الشرقي|الميه|المويه|المياه|الماي|المطر|الامطار|تجمع مياه|كشف كميات|كشف الكميات|الاداره الفنيه|مياه|المجار|الصرف الصحي/)?'water':has(/اناره|اناره|الضو|الضي|كهرب|الاضاءه|ضوء/)?'light':has(/مدارس|مدرسه/)?'school':has(/مخلفات|قمامه|زبال|نظافه/)?'waste':'';
+ const iTopic=['water','light','school','waste'].indexOf(topic);
+ if(nums.includes(2027)&&!taskWord)return miss();
+ if(ref===480||ref===480000){if(taskWord||has(/الصادر|كتاب|الوارد|قرار/))return miss()}
+ if(has(/المطار|المستشفي|الجامعه|محطه الوقود|الميناء|الفندق/)&&!byTitle(tasks,t=>t.title))return miss();
+ if(ref!==undefined&&ref!==480&&ref!==480000&&!(meeting&&[14,15].includes(ref))){
+ if(taskWord&&!(policyWord&&byID(ref)))return taskInfo(taskBy(ref));
+ if(isProject&&ref>=100&&!has(/كتاب|صادر|وارد/))return miss();
+ if(policyWord&&!meeting&&!isProject)return policyInfo(byID(ref));
+ if(isProject&&ref<100){const idx=PROJ.findIndex(p=>+west(p.n)===ref);return idx<0?miss():finance?projectInfo(idx):fileInfo(idx)}
+ if(ref===417&&nums.includes(2025))return out('كتاب ٤١٧ لسنة ٢٠٢٥ يخصّ إنارة الشوارع، وهو مقفل.',[['أصل الكتاب','doc:old']]);
+ if(ref===417&&!hasYear&&!topic&&!finance)return out(L('عندنا كتابين بنفس الرقم. تقصد سنة كم؟','يوجد كتابان بالرقم ٤١٧. أيّ سنة تقصد؟'),[['تصريف المياه · ٢٠٢٦','say:الصادر ٤١٧ لسنة ٢٠٢٦'],['إنارة الشوارع · ٢٠٢٥','say:الصادر ٤١٧ لسنة ٢٠٢٥']],{type:'year'});
+ if(nums.includes(2025)||nums.includes(2027))return miss();
+ const ix=FILES.findIndex(f=>parseInt(west(f[0]))===ref);
+ if(ix>=0)return finance&&ix<3?projectInfo(ix):fileInfo(ix);
+ if(ref===821||ref===96&&has(/ف |وارد|رد/))return fileInfo(0);
+ if(ref===124&&O().receipt)return fileInfo(1);
+ if(ref===29&&O().finance)return fileInfo(2);
+ if(has(/كتاب|صادر|وارد|معامله/))return miss();
+ if(taskBy(ref))return taskInfo(taskBy(ref));
+ if(byID(ref))return policyInfo(byID(ref));
+ if(ref===31)return finance?projectInfo(0):fileInfo(0);
+ return miss()
+ }
+ if(prev.type==='year'&&hasYear)return answer('كتاب ٤١٧ لسنة '+(nums.includes(2025)?2025:2026));
+ if(meeting&&!taskWord||prev.type==='meeting'&&following&&!topic&&!taskWord&&!policyWord){
+ const i=has(/مجلس|الثلاثاء|بعد غد|15 ديسمبر/)?1:prev.type==='meeting'&&following&&!has(/غدو|وزار/)?prev.id:0;
+ if(has(/اليوم|الاربعاء|الخميس|الجمعه|السبت|امس/)||nums.some(x=>x<32&&x!==14&&x!==15))return out('لا يظهر اجتماع في الموعد المذكور ضمن جدول التجربة.',[['جدول الاجتماعات','go:meetings']]);
+ const m=meetings[i],items=m.items().filter((_,j)=>O().chosen[i][j]);
+ return out(L('عندك اجتماع مع ','الاجتماع مع ')+m.name+' يوم '+m.date+'. '+(items.length?'المحاور المختارة هي '+items.map(a=>a[0]).join('، ')+'.':'لم تُحدّد محاور بعد.')+(O().notes[i]?' نتيجة الاجتماع «'+O().notes[i]+'»':''),[['ملف الاجتماع','meet:'+i]],{type:'meeting',id:i})
+ }
+ if(report||key==='pulse'&&!taskWord&&!policyWord||topic==='waste'&&!taskWord&&!policyWord&&!has(/محطه/)){
+ if(topic==='school')return miss();
+ const items=Object.entries(PULSE).filter(([k])=>!topic||topic===k).sort((a,b)=>b[1].n-a[1].n);
+ const [k,p]=items[0];
+ return out('خلال آخر ٢٤ ساعة في التجربة، '+items.map(([,v])=>v.t+' '+ar(v.n)).join('، ')+'. '+(has(/اسبوع|امس/)?'في اليوم السابق '+ar(p.w.at(-2))+' لموضوع '+p.t+'. ':'')+(S.visit[k]?'طُلبت معاينة ميدانية. ':'')+'هذه إشارات للرصد وليست بلاغات مؤكّدة.',[['نبض البلدية','go:pulse:'+k],['الموقع','go:map:'+p.pin]],{type:'pulse',id:k})
+ }
+ if(key==='handover'&&!following||has(/تسليم المهام|العميد الجديد|لا مسوول|ما عندها مسوول|بلا مسوول|بدون مسوول|غير مسند|غير مسوول|من غير مسوول|ما عندهاش مسوول/)){
+ const un=FILES.filter(f=>f[4]==='بلا مسؤول'&&!S.own[f[0]]);
+ return out('عدد الملفات بلا مسؤول '+ar(un.length)+(un.length?'، '+un.map(x=>x[1]).join('، '):'')+'. '+(S.sess?'أُلغيت جلسات العميد السابق.':'جلسات العميد السابق لم تُلغَ بعد.'),[['ملف التسليم','go:handover']])
+ }
+ if(!following&&key==='history'||has(/سجل الاجراءات|اخر اجراء درنا/))return out(O().feed.slice(0,3).join(' · ')||'لم يُسجَّل إجراء في هذه الجلسة بعد.',[['السجل','activity']]);
+ if(has(/عوائق|عوايق|عايق|عائق|معطل الشغل|واقف علينا|معطلنا|متوقف عندنا|عندنا متعطل|اسباب التعط/ )||key==='risk'&&!topic&&!taskWord){
+ const items=issues.filter(f=>!topic||f.id===['reply','lamp','fund'][iTopic]||topic==='school'&&f.id==='late71');
+ return out((ly?'عندنا ':'عدد العوائق المفتوحة ')+ar(items.length)+(items.length?'، '+items.map(x=>x.title).join('، ')+'. '+items[0].reason:'.'),[['عوائق التنفيذ','go:risks'],...items.slice(0,1).map(f=>['السبب والإجراء','risk:'+f.id])],items.length===1?{type:'risk',id:items[0].id}:null)
+ }
+ if(has(/قرارات العميد|توقيع|تستني في|ينتظر قرار|تحتاج قرار|موافقتي|نعتمد|نوقع|اجلنا/ )||key==='decisions'&&!policyWord&&!finance&&!following&&has(/قرار|وقع|اعتمد|اجل|وافق/)){
+ const items=Object.keys(DEC).filter(k=>S.st[k]!=='ok'&&!(k==='light'&&O().receipt||k==='school'&&O().finance)).filter(k=>!has(/اجلنا|موجل/)||S.st[k]==='hold');
+ return out('عدد الملفات التي تنتظر قراراً '+ar(items.length)+(items.length?'، '+items.map(k=>DEC[k].name+(k==='water'&&!S.linked?' (يلزم تأكيد المطابقة)':'')).join('، '):'')+'.',[['مراجعة القرارات','go:decide']])
+ }
+ if(has(/اعتمدت|اعتمدنا|معتمد|الفلوس|صرفنا|قدروا|التكلفه/) && prev.type==='project'&&!topic&&!taskWord&&!policyWord&&!isProject)return projectInfo(prev.id);
+ if(has(/الاولويات|اولوياتي|شن ندير اليوم/)&&!topic&&!taskWord)return out('التكليفات '+summaryItems()[0][1]+' '+(issues[0]?issues[0].title+'، '+issues[0].reason:'لا توجد عوائق مفتوحة.'),[['الموجز','go:brief'],['العوائق','go:risks']]);
+ const matchPolicy=byTitle(policies,p=>p.title),matchTask=byTitle(tasks,t=>t.title),matchFile=byTitle(FILES,f=>f[1]);
+ if(has(/طرق المدارس|طريق المدرسه|طريق المدارس/)&&!policyWord&&!finance)return taskInfo(taskBy(71));
+ if(has(/مضخات|فرق الطواري|فرق الطوارئ/)&&!taskWord)return policyInfo(byID(26));
+ if(matchPolicy&&!taskWord&&(policyWord||!matchTask))return policyInfo(matchPolicy);
+ if((policyWord&&!taskWord||key==='council'&&!taskWord)&&!finance){
+ const done=finished(),completed=has(/منجز|المكتمل|تم تنفيذ|نفذ المجلس|نفذنا|تنفذ|كمل/) && !has(/(^| )(لم|مش) |ما تنفذ|ما كمل/);
+ const list=policies.filter(p=>completed===(policyTask(p)?.status===4));
+ return out(L('كملنا ','اكتمل تنفيذ ')+ar(done)+' من '+ar(policies.length)+' قرارات'+(list.length?(completed?'، وهي ':'، وما زال قيد المتابعة ')+list.map(p=>p.title).join('، '):'')+'.',[['قرارات المجلس','go:council']])
+ }
+ if(matchTask&&(taskWord||!matchFile&&!finance)&&(!topic||!has(/تصريف|اناره/)||taskWord))return taskInfo(matchTask);
+ const unit=units.find(u=>n.includes(clean(u)));
+ if(taskWord||unit&&!topic||key==='tasks'&&iTopic<0&&!following||has(/بانتظار المراجعه|محتاجه مراجعه/)){
+ const filter=late?'late':has(/مراجعه|المراجعه/)?'review':has(/مسوده|مسودات/)?'draft':has(/مكتمل|منجز|كملت|خلص|تمت/)?'done':has(/كل |جميع|الاجمالي/)?'all':'open';
+ const pick={late:overdue,review:t=>t.status===3,draft:t=>!t.status,done:t=>t.status===4,open:active,all:()=>true}[filter];
+ let items=tasks.filter(t=>pick(t)&&(!unit||unit===t.unit)).sort((a,b)=>a.due.localeCompare(b.due));
+ if(topic)items=items.filter(t=>terms(t.title).some(w=>terms(n).includes(w)));
+ if(has(/غدو|بكره|الغد|غدا/))items=items.filter(t=>t.due===dateInDec(14));
+ const label={late:'المتأخرة',review:'بانتظار المراجعة',draft:'غير المعتمدة',done:'المكتملة',open:'المفتوحة',all:'المسجّلة'}[filter];
+ return out('عدد التكليفات '+label+(unit?' لدى '+unit:'')+' '+ar(items.length)+'. '+items.slice(0,3).map(t=>t.title+'، '+t.unit+'، '+shortDay(t.due)).join('. '),[['عرض التكليفات','listTask:'+filter],...items.slice(0,1).map(t=>['تفاصيل التكليف','task:'+t.id])],items.length===1?{type:'task',id:items[0].id}:null)
+ }
+ if(matchFile&&FILES.indexOf(matchFile)>2)return fileInfo(FILES.indexOf(matchFile));
+ if(finance){
+ if(has(/ميزانيه البلديه|الرصيد الكلي|اجمالي الميزانيه|رصيد البلديه/))return out('لا يوجد في التجربة بيان إجمالي معتمد لميزانية البلدية. تتوفّر بيانات المشروعات فقط.',[['المشروعات','go:projects']]);
+ const idx=iTopic>=0?iTopic:ref===480||ref===480000?0:(prev.type==='project'||prev.type==='file')&&!has(/مشروع |ميزانيه البلديه/)?prev.id:-1;
+ if(idx>=0&&idx<3)return projectInfo(idx);
+ return out('عن أي مشروع تسأل؟ لا يظهر إجمالي ميزانية البلدية في البيانات المتاحة.',PROJ.map((p,i)=>[p.t,'say:ميزانية مشروع '+p.n]))
+ }
+ if(iTopic>=0)return fileInfo(iTopic);
+ if(['water','light','school'].includes(key))return fileInfo(['water','light','school'].indexOf(key));
+ if(following&&prev.type&&!late&&!has(/المعاملات|ملفات البلديه|المراسلات|المشاريع/)){
+ if(prev.type==='pulse'){const p=PULSE[prev.id];return out(p.b+' '+p.x,[['الإشارات','go:pulse:'+prev.id]],prev)}
+ if(prev.type==='task')return taskInfo(taskBy(prev.id));
+ if(prev.type==='policy')return policyInfo(byID(prev.id));
+ if(prev.type==='file'||prev.type==='project')return fileInfo(prev.id);
+ if(prev.type==='risk'){const x=findFlag(prev.id);return x?out(x.reason+' '+x.who+'، '+x.ask+'.',[['مراجعة العائق','risk:'+x.id]],prev):out('لم يعد العائق مفتوحاً.',[['العوائق','go:risks']])}
+ }
+ if(late||key==='late'){
+ const order=f=>(f[5].includes('ديسمبر')?31:0)+parseInt(west(f[5]));
+ const items=FILES.filter(f=>f[6]).sort((a,b)=>order(a)-order(b));
+ if(has(/اقدم|اول كتاب/) && items.length)return fileInfo(FILES.indexOf(items[0]));
+ return out('عدد المعاملات المتأخرة '+ar(items.length)+'. '+(items.length?'أقدمها '+items[0][1]+'، موعدها '+items[0][5]+'. '+(S.own[items[0][0]]||items[0][4])+'.':''),[['المعاملات المتأخرة','files:late']])
+ }
+ if(key==='projects'||has(/المشاريع|المشروعات/))return out('المشروعات المعروضة هي '+PROJ.map(p=>p.t).join('، ')+'.',PROJ.map((p,i)=>[p.t,'go:projects:'+i]));
+ if(key==='files'||has(/المعاملات المفتوحه|المراسلات المفتوحه/))return out('الموجز يعرض ٤٢ معاملة مفتوحة، منها '+ar(lateCount())+' متأخرة. تتوفّر تفاصيل '+ar(FILES.length)+' معاملات في هذه التجربة.',[['المعاملات','files:all']]);
+ if(!following&&key==='brief'||has(/موجز|ملخص اليوم|شن (عندي|عندنا|عنا) اليوم|شن الجديد|اولويات اليوم|شن فيه اليوم|شن عندي توا/))return out('التكليفات '+summaryItems()[0][1]+' '+(issues[0]?L('نبدأوا بـ','الأولوية هي ')+issues[0].title+'. ':'')+summaryItems()[3][1],[['الموجز','go:brief'],['العوائق','go:risks']]);
+ return miss()
+ }
+ return {answer,classify}
+})();
+function reply(q){return SanadQA.answer(q)}
+function say(q){
+ if(S.off||S.listening||!q.trim())return;S.failedSpeech=false;
+ stopSpeaker();S.voiceNote='';const ans=reply(q.trim().slice(0,400));ans.previous=S.context;S.context=ans.ctx;
+ S.chat.push({me:1,t:esc(q.trim().slice(0,400))},ans);
+ if(S.chat.length>60)S.chat.splice(0,S.chat.length-60);
+ render();if(compact.matches)$('.chat')?.scrollIntoView({block:'nearest'});
+ if(S.readAloud)A.readAnswer(S.chat.length-1)
+}
+
+
+
+/* Audio is activated only on a user gesture. Keep recognition state outside
+   the render tree and discard callbacks after cancel, navigation or reset. */
+const NativeSpeech=window.SpeechRecognition||window.webkitSpeechRecognition;
+const reader=window.speechSynthesis;
+const canRecord=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.Worker&&window.WebAssembly&&window.OfflineAudioContext);
+const speechModes=[['ar-LY','العربية الليبية'],['ar-SA','العربية السعودية'],['ar-EG','العربية المصرية'],['ar-TN','العربية التونسية'],['local','على الجهاز · Whisper']];
+const mode=()=>S.speechMode||(NativeSpeech?'ar-LY':'local');
+let activeVoice=null,utterance=null,asrWorker=null,modelLoaded=false;
+const voiceIcons={
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
+ speaker:'M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+ settings:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ stop:'M6 6h12v12H6z',edit:'M4 16l12-12 4 4-12 12H4zM14 6l4 4',redo:'M4 5v6h6M4 11a8 8 0 1 1 1 6'
+};
+Object.assign(lineIcons,voiceIcons);
+function plain(t){const box=document.createElement('textarea');box.innerHTML=t;return box.value}
+const noMic='اكتب سؤالك أو استخدم ميكروفون لوحة المفاتيح للإملاء.';
+function sayNote(t){S.voiceNote=t;const e=$('#voiceNote');if(e){e.textContent=t;e.hidden=!t}}
+function stopSpeaker(){
+ if(utterance){utterance=null;reader?.cancel()}
+ for(const b of document.querySelectorAll('[data-a^="readAnswer:"]')){b.innerHTML=icon('speaker')+'استماع';b.setAttribute('aria-pressed','false')}
+}
+A.readAnswer=i=>{
+ const playing=utterance?.index===Number(i);stopSpeaker();if(playing||!S.chat[i])return;
+ if(!reader||!window.SpeechSynthesisUtterance)return sayNote('قراءة الإجابة غير متاحة على هذا الجهاز.');
+ const list=reader.getVoices(),arabic=list.filter(v=>/^ar(?:[-_]|$)/i.test(v.lang));
+ if(list.length&&!arabic.length)return sayNote('لا يوجد صوت عربي متاح. أضف صوتاً عربياً من إعدادات الجهاز.');
+ const u=new SpeechSynthesisUtterance(plain(S.chat[i].t));
+ const voice=arabic.find(v=>/^ar-LY$/i.test(v.lang))||arabic.find(v=>v.localService)||arabic[0];
+ u.lang=voice?.lang||'ar-SA';u.rate=.95;if(voice)u.voice=voice;
+ utterance={index:Number(i),speech:u};
+ const b=$('[data-a="readAnswer:'+i+'"]');if(b){b.innerHTML=icon('stop')+'إيقاف';b.setAttribute('aria-pressed','true')}
+ u.onend=()=>{if(utterance?.speech===u)stopSpeaker()};
+ u.onerror=()=>{if(utterance?.speech!==u)return;stopSpeaker();sayNote('تعذّرت القراءة الصوتية. تحقّق من توفّر صوت عربي في الجهاز.')};
+ try{reader.speak(u)}catch{u.onerror()}
+};
+const hints=()=>S.lang==='ly'?['على من الدور في ملف التصريف؟','شن عندي غدوة؟','شن التكليفات المتأخرة؟','اعتمدوا مبلغ الـ٤٨٠ ألف؟','شن صار في الإنارة؟','قداش من قرار نفّذ المجلس؟','شن أكثر شكوى اليوم؟','شن الملفات اللي بلا مسؤول؟']:['من المسؤول عن الخطوة التالية في ملف التصريف؟','ما موعد اجتماع الغد؟','ما التكليفات المتأخرة؟','هل اعتُمد مبلغ ٤٨٠ ألف دينار؟','هل وصل كتاب الإنارة؟','كم قراراً نفّذ المجلس؟','ما أكثر الشكاوى اليوم؟','ما الملفات التي لا مسؤول لها؟'];
+V.voice=()=>{
+ const chosen=mode(),local=chosen==='local',busy=activeVoice,canStop=busy?.stage==='listen',disabled=S.off||busy?'disabled':'';
+ const history=S.chat.map((m,i)=>`<div class="msg ${m.me?'me':''}"><div>${m.t}</div>${m.a?'<div class="acts">'+m.a+'</div>':''}<div class="soundRow">${m.me?`<button data-a="editQuery:${i}" ${disabled}>${icon('edit')}تعديل</button>`:`<button data-a="readAnswer:${i}" aria-pressed="false" ${disabled}>${icon('speaker')}استماع</button>${i&&S.chat[i-1].me?`<button data-a="refreshQuery:${i-1}" ${disabled}>${icon('redo')}تحديث الإجابة</button>`:''}`}</div></div>`).join('');
+ const privacy=local?'يحوّل الجهاز صوتك إلى نص محلياً. '+(!modelLoaded?'التنزيل من Hugging Face وjsDelivr. يُفضّل استخدام واي فاي.':'النموذج جاهز.'):'قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. استخدم بيانات تجريبية فقط.';
+ const status=S.off?'المساعد متوقّف':busy?busy.title:local&&!modelLoaded?'تنزيل نموذج الصوت · نحو ١١٠ م.ب':S.lang==='ly'?'اضغط واحكي مع سَنَد':'اضغط لطرح سؤال صوتي';
+ const wave='<span class="soundWave" aria-hidden="true">'+[9,15,24,11,29,39,24,12,26,16,10].map((h,i)=>`<i style="height:${h}px;animation-delay:-${i*.11}s"></i>`).join('')+'</span>';
+ return head('اسأل سَنَد','',`<div class="seg" aria-label="لغة الإجابة">${[['ly','بالليبية'],['fs','بالفصحى']].map(([k,t])=>`<button data-a="lang:${k}" aria-pressed="${S.lang===k}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>`)+
+ `<div class="voiceGrid"><section class="card chat ${history?'hasChat':''}">
+ <div class="soundPanel ${busy?'recording':''}">
+ <div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>
+ <div class="recordRow">${wave}<button data-a="mic" class="micb" aria-label="${canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop?'disabled':''}>${icon(canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>
+ <strong id="voiceStatus" role="status">${esc(status)}</strong>
+ ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p><button class="cancelVoice" data-a="cancelVoice">إلغاء</button>`:`<small>${privacy}</small>`}
+ </div>
+ <div role="status" id="voiceNote" ${S.voiceNote?'':'hidden'}>${esc(S.voiceNote||'')}${S.failedSpeech&&!busy&&!S.off?btn('تغيير طريقة التعرّف','soundSetup','soft'):''}</div>
+ <div class="msgs" id="msgs" aria-live="polite" ${history?'':'hidden'}>${history}</div>
+ <form class="mic" id="ask"><input name="q" type="text" aria-label="نص السؤال" enterkeyhint="send" placeholder="${S.off?'بانتظار عودة الاتصال':'اكتب سؤالك هنا…'}" maxlength="400" value="${esc(S.question||'')}" autocomplete="off" ${disabled}><button class="btn" ${disabled}>إرسال ${icon('arrow')}</button></form>
+ </section>
+ <div class="stack"><section class="card askExamples"><h2>${history?'جرّب سؤالاً آخر':'أسئلة مقترحة'}</h2>${hints().map(q=>`<button data-a="say:${q}" ${disabled}><span>${q}</span>${icon('next')}</button>`).join('')}</section>
+ <p class="sub">يقرأ سَنَد سجلات التجربة في هذه الجلسة فقط. راجع المصدر المرفق قبل اتخاذ قرار. لا يرسل المساعد مراسلات ولا يعتمد إجراءات.</p></div></div>`
+};
+A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="formOffice" id="soundForm">
+ <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${v!=='local'&&!NativeSpeech?'disabled':''}>${t}</option>`).join('')}</select></label>
+ <small>إذا لم يتعرّف المتصفّح على لهجتك، جرّب إعداداً عربياً آخر أو اختر «على الجهاز».</small>
+ <div class="note"><b>التعرّف عبر المتصفّح</b><br>قد تعالج خدمة المتصفح الصوت خارج الجهاز. لا تحفظ المنصة التسجيل.</div>
+ <div><b>على الجهاز</b><br>يُنزّل المتصفح نموذج Whisper ومكتباته من Hugging Face وjsDelivr عند الطلب (نحو ١١٠ ميغابايت). تجري معالجة الصوت على الجهاز. قد يتأخر التحويل على الهواتف الأقدم.</div>
+ <label class="chk"><input type="checkbox" name="review" ${S.reviewVoice?'checked':''}>مراجعة النص قبل إرسال السؤال</label>
+ <label class="chk"><input type="checkbox" name="speak" ${S.readAloud?'checked':''}>قراءة الإجابات تلقائياً بصوت الجهاز</label>
+ <small>يتوقف توفر الصوت العربي على جهازك وقد تستخدم القراءة خدمة خارجية.</small>
+ <button class="btn">حفظ الإعدادات</button></form>`);
+ $('#soundForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements;S.speechMode=f.locale.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
+};
+A.wipeChat=()=>{stopSpeaker();S.chat=[];S.context=null;S.question='';S.voiceNote='';S.failedSpeech=false;render(true)};
+A.editQuery=i=>{S.question=plain(S.chat[i].t);const input=$('#ask input');input.value=S.question;input.focus();input.select()};
+A.refreshQuery=i=>{if(S.chat[i]?.me){S.context=S.chat[+i+1]?.previous;say(plain(S.chat[i].t))}};
+function alive(r){return r===activeVoice&&S.page==='voice'&&!S.off}
+function releaseVoice(){
+ const r=activeVoice;activeVoice=null;S.listening=false;
+ if(!r)return;
+ clearTimeout(r.timer);clearTimeout(r.deadline);
+ try{r.recognition?.abort()}catch{}
+ if(r.recorder?.state==='recording')try{r.recorder.stop()}catch{}
+ r.stream?.getTracks().forEach(t=>t.stop());
+ if(r.worker&&['load','decode'].includes(r.stage)){r.worker.terminate();modelLoaded=false;asrWorker=null}
+}
+function finishVoice(r,transcript='',error=''){
+ if(!alive(r))return;
+ r.stage='done';releaseVoice();
+ const text=transcript.trim().slice(0,400);
+ if(!text||error){S.failedSpeech=true;S.voiceNote=error||'لم أسمع سؤالاً واضحاً. أعد المحاولة أو استخدم الإملاء من لوحة المفاتيح.';render();return}
+ if(S.reviewVoice||S.question?.trim()){
+ S.question=[S.question,text].filter(Boolean).join(' ').slice(0,400);S.voiceNote='راجع النص ثم اضغط «إرسال».';render();$('#ask input')?.scrollIntoView({block:'nearest'});return
+ }
+ say(text)
+}
+function voiceStage(r,stage,title){
+ if(!alive(r))return;
+ r.stage=stage;r.title=title;render();
+ $('.soundPanel')?.scrollIntoView({block:'nearest'})
+}
+A.cancelVoice=()=>{releaseVoice();S.voiceNote='';if(S.page==='voice')render()};
+function nativeInput(r){
+ const fail=why=>{const reasons={
+ 'no-speech':'لم يُلتقط صوت واضح. حاول مرة أخرى في مكان أهدأ.',
+ 'not-allowed':'لم يُسمح بالميكروفون. اسمح باستخدامه من إعدادات الموقع.',
+ 'service-not-allowed':'خدمة الإملاء غير متاحة. جرّب «على الجهاز» من إعدادات الصوت.',
+ 'audio-capture':'تعذّر فتح الميكروفون. تحقّق من الإذن وأغلق أي تطبيق آخر يستخدمه.',
+ 'language-not-supported':'هذه اللهجة غير مدعومة هنا. اختر لغة عربية أخرى أو «على الجهاز» من إعدادات الصوت.',
+ network:'تعذّر الاتصال بخدمة الصوت. جرّب «على الجهاز» من إعدادات الصوت.'
+ };finishVoice(r,'',(reasons[why]||'تعذّر التعرّف على الصوت. جرّب «على الجهاز» من إعدادات الصوت.')+' '+noMic)};
+ try{
+ const rec=r.recognition=new NativeSpeech();
+ rec.lang=mode();rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
+ rec.onstart=()=>{if(!alive(r))return;voiceStage(r,'listen','نسمع فيك… اضغط عند الانتهاء');r.timer=setTimeout(()=>stopInput(r),16000)};
+ rec.onresult=e=>{
+ if(!alive(r))return;
+ const parts=Array.from(e.results);r.partial=parts.map(x=>x[0].transcript).join(' ').trim();
+ if($('#hearing'))$('#hearing').textContent=r.partial;
+ if(parts.length&&parts.every(x=>x.isFinal))finishVoice(r,r.partial)
+ };
+ rec.onerror=e=>fail(e.error);rec.onnomatch=()=>fail('no-speech');
+ rec.onend=()=>{if(alive(r))finishVoice(r,r.partial)};
+ r.deadline=setTimeout(()=>fail('timeout'),26000);rec.start()
+ }catch{fail('service-not-allowed')}
+}
+function stopInput(r){
+ if(!alive(r)||r.stage!=='listen')return;
+ clearTimeout(r.timer);voiceStage(r,'finishing','جارٍ تحويل كلامك إلى نص…');
+ if(r.recognition){try{r.recognition.stop()}catch{}r.timer=setTimeout(()=>finishVoice(r,r.partial),4000)}
+ if(r.recorder){try{r.recorder.stop()}catch{finishVoice(r)}r.stream.getTracks().forEach(t=>t.stop())}
+}
+
+
+function whisperRuntime(){
+ let transcribe;
+ self.onmessage=async({data})=>{
+ try{
+ if(data.load){
+ const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js');
+ env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;
+ const seen={};let last=0;
+ transcribe=await pipeline('automatic-speech-recognition','Xenova/whisper-base',{revision:'64da57285918e20ea79ea5c88eed7197933abaa8',device:'wasm',dtype:'q8',progress_callback:p=>{
+ if(p.status==='progress'){seen[p.file]=p.loaded;const mb=Math.floor(Object.values(seen).reduce((a,b)=>a+b,0)/1048576);if(mb>last){last=mb;postMessage({mb})}}
+ }});
+ postMessage({ready:true})
+ }else{
+ const out=await transcribe(data.samples,{language:'arabic',task:'transcribe',max_new_tokens:80});
+ postMessage({text:out.text||''})
+ }
+ }catch{postMessage({error:true})}
+ }
+}
+function workerAction(r,samples){
+ function fail(){
+ if(!alive(r))return;
+ asrWorker?.terminate();asrWorker=null;modelLoaded=false;
+ finishVoice(r,'','تعذّر تشغيل نموذج الصوت. تحقّق من الإنترنت ومساحة الذاكرة أو غيّر طريقة التعرّف. '+noMic)
+ }
+ try{
+ if(!asrWorker){
+ const url=URL.createObjectURL(new Blob(['('+whisperRuntime.toString()+')()'],{type:'text/javascript'}));
+ try{asrWorker=new Worker(url,{type:'module'})}finally{URL.revokeObjectURL(url)}
+ }
+ const worker=r.worker=asrWorker;
+ worker.onerror=fail;worker.onmessage=({data})=>{
+ if(!alive(r))return;
+ if(data.error)return fail();
+ if(data.mb){const label=$('#voiceStatus');if(label)label.textContent='تجهيز نموذج الصوت · '+ar(data.mb)+' م.ب';return}
+ if(data.ready){modelLoaded=true;r.stage='done';releaseVoice();S.voiceNote='النموذج جاهز. اضغط على الميكروفون وابدأ الكلام.';render();return}
+ finishVoice(r,data.text)
+ };
+ clearTimeout(r.deadline);r.deadline=setTimeout(fail,samples?60000:240000);
+ if(samples)worker.postMessage({samples},[samples.buffer]);else worker.postMessage({load:true})
+ }catch{fail()}
+}
+async function localInput(r){
+ if(!canRecord)return finishVoice(r,'','لا يدعم الجهاز هذه الطريقة. '+noMic);
+ if(!modelLoaded){voiceStage(r,'load','جارٍ تنزيل نموذج الصوت…');workerAction(r);return}
+ try{
+ r.deadline=setTimeout(()=>finishVoice(r,'','انتهت مهلة الميكروفون. أعد المحاولة.'),45000);
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+ if(!alive(r)){stream.getTracks().forEach(t=>t.stop());return}
+ r.stream=stream;const rec=r.recorder=new MediaRecorder(stream),chunks=[];
+ rec.ondataavailable=e=>{if(alive(r)&&e.data.size)chunks.push(e.data)};
+ rec.onerror=()=>finishVoice(r,'','تعذّر إكمال التسجيل. '+noMic);
+ rec.onstop=async()=>{
+ if(!alive(r))return;
+ stream.getTracks().forEach(t=>t.stop());
+ try{
+ const buffer=await new Blob(chunks,{type:rec.mimeType}).arrayBuffer();
+ const decoder=new OfflineAudioContext(1,16000,16000);
+ const audio=await decoder.decodeAudioData(buffer);if(!alive(r))return;
+ const x=audio.getChannelData(0).slice(0,16000*21);let power=0;
+ for(const v of x)power+=v*v;
+ if(x.length<4000||power/x.length<0.000002)return finishVoice(r);
+ voiceStage(r,'decode','جارٍ تحويل الصوت على الجهاز…');workerAction(r,x)
+ }catch{finishVoice(r,'','تعذّرت قراءة التسجيل. '+noMic)}
+ };
+ rec.start();voiceStage(r,'listen','تكلّم، ثم اضغط للإيقاف · ٢٠ ثانية كحد أقصى');
+ r.timer=setTimeout(()=>stopInput(r),20000)
+ }catch(e){finishVoice(r,'',e.name==='NotAllowedError'?'اسمح باستخدام الميكروفون من إعدادات الموقع. '+noMic:'تعذّر فتح الميكروفون. '+noMic)}
+}
+A.mic=()=>{
+ if(S.off||S.page!=='voice')return;
+ if(activeVoice)return stopInput(activeVoice);
+ stopSpeaker();S.listening=true;S.voiceNote='';S.failedSpeech=false;
+ const r=activeVoice={stage:'start',title:'بانتظار الميكروفون…',partial:''};render();
+ if(mode()==='local')localInput(r);else nativeInput(r)
+};
+function silence(){stopSpeaker();releaseVoice()}
+for(const name of ['menu','story','step','startTour','doReset','reset','net','go','searchPanel','lang','endTour']){
+ const prev=A[name];A[name]=(...args)=>{
+ if(S.page==='voice'){
+ const redraw=!!activeVoice;silence();
+ if(redraw)render()
+ }return prev(...args)
+ }
+}
+document.addEventListener('click',e=>{
+ if(S.page!=='voice'||!utterance)return;
+ const el=e.target.closest('[data-a]');
+ if(el&&!el.dataset.a.startsWith('readAnswer:')&&!el.dataset.a.startsWith('say:')&&!el.dataset.a.startsWith('refreshQuery:'))stopSpeaker()
+},true);
+function interruptVoice(){if(S.page!=='voice')return;const redraw=!!activeVoice;silence();if(redraw)render()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptVoice()});
+window.addEventListener('pagehide',interruptVoice);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeVoice)A.cancelVoice()});
+
 
 render(true);
 const story=$('#story');
@@ -1800,7 +2283,7 @@ function exhibit(n){
  case 0:return storyDoc();
  case 1:return '<h3>مستندات الصادر ٤١٧ لسنة ٢٠٢٦</h3><div class="register">'+EV.slice(0,4).map(([date,name,desc],i)=>`<button data-a="ev:${i}"><strong>${date}</strong><span><b>${['توقيع الكتاب وتسجيله','خروج المظروف','استلام الوزارة','الإحالة إلى الإدارة الفنية'][i]}</b><small>${desc}</small></span><em>فتح</em></button>`).join('')+'</div>';
  case 2:return '<h3>كتابان يحملان الرقم ٤١٧</h3><div class="printCompare">'+arRows([['صادر ٢٠٢٥','يتعلّق بإنارة الشوارع. لا يتطابق الموضوع ولا السنة مع ما ورد في الردّ.'],['صادر ٢٠٢٦','يتعلّق بتصريف مياه الأمطار في القطاع الشرقي. تتطابق السنة والموضوع والموقع.']])+'<p class="result">يراجع الموظف كتاب ٢٠٢٦ قبل ربطه بالوارد ٨٢١.</p></div>'+pick('صادر ٢٠٢٦','صادر ٢٠٢٥')+'<div class="sample">'+sample(n,0)+'</div>';
- case 3:return pick('باللهجة الليبية','بالفصحى')+'<div class="sample">'+sample(n,0)+'</div><small>مثال مكتوب لمحادثة صوتية</small>';
+ case 3:return pick('باللهجة الليبية','بالفصحى')+'<div class="sample">'+sample(n,0)+'</div><small>مثال للمحادثة · جرّب الميكروفون في المنصة</small>';
  case 4:return pick('البدء بالتوازي','المعاينة أولاً')+'<div class="sample">'+sample(n,0)+'</div>';
  }
 }
@@ -1991,11 +2474,11 @@ const slides=[
   "label": "مساعد سَنَد",
   "title": "«اعتمدوا مبلغ الـ٤٨٠ ألف؟»",
   "lead": "يستطيع العميد طرح السؤال باللهجة الليبية وقراءة الجواب بالفصحى أو باللهجة. ويستطيع فتح المرفق للتحقّق من الرقم بنفسه.",
-  "body": "يعرض النموذج حواراً نصيّاً بأسئلة معدّة مسبقاً. ويحتاج فهم الصوت واللهجة إلى اختبار مع موظفي البلدية.",
+  "body": "اضغط على الميكروفون واسأل عن التمويل. راجع نصّ السؤال وافتح مصدر الإجابة. تختلف دقّة الإملاء باختلاف الجهاز واللهجة.",
   "route": "voice",
   "action": "تجربة المساعد",
   "note": "أهم ما يفعله المساعد هنا هو إظهار ما يمكن إثباته، ثم توجيه المستخدم إلى الصفحة المناسبة. الجواب عن التمويل يتغيّر عندما يرد دليل جديد في النظام المقترح.",
-  "cue": "بدّل بين اللهجة والفصحى، ثم افتح المرفق. في المنصة جرّب أيضاً سؤال «على من الدور في ملف التصريف؟»."
+  "cue": "افتح المساعد واضغط الميكروفون. جرّب «على من الدور في ملف التصريف؟». إذا تعذّر الإملاء، استخدم لوحة المفاتيح."
  },
  {
   "section": "ملف تصريف مياه الأمطار",
