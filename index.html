@@ -1185,6 +1185,38 @@ body:not(.fromStory) #side:not(.expanded) .quickShow,body.fromStory #side:not(.e
 #main .soundPanel .switchCloud{color:#ffe1a3;padding:.55rem .9rem;min-height:44px;text-decoration:underline;text-underline-offset:5px}
 }
 
+@media screen{
+#main .talkModes {display:inline-flex;padding:3px;border-radius:28px;gap:.15rem;background:#032c2cb8;border:1px solid #8ddccb4a;margin:.15rem auto .42rem}
+#main .talkModes button{display:block;min-height:36px;font-size:14px;font-weight:600;color:#d6ebe7;border-radius:25px;padding:.18rem 1rem}
+#main .talkModes button[aria-pressed=true]{color:#083e3b;opacity:1;background:#d2f2e9;cursor:default}
+#main .voiceGrid .soundPanel .voicePolicy{font-size:12px;color:#bed9d2;line-height:1.6;max-width:32em;margin:.35rem auto 0}
+#main .callBar,#main .callBar button,#main .callBar span{display:flex;align-items:center;gap:.5rem}
+#main .callBar{justify-content:space-between;padding-top:.4rem;font-size:14px}
+#main .callBar span{color:#e4ffef}
+#main .callBar i{width:8px;height:8px;background:#91ebc7;border-radius:50%;box-shadow:0 0 0 4px #91ebc71a}
+#main .callBar button{padding:.45rem .83rem;min-height:44px;border-radius:2rem;color:#76270f;font-weight:650;background:#ffe0d7}
+#main .callBar .glyph{width:1rem;fill:currentColor}
+#main .voiceGrid .speaking .micb .glyph{fill:none}
+#main .voiceGrid .speaking .micb{background:#ceefe6;border-color:#c2efdf;box-shadow:0 0 0 8px #8ddccb22,0 0 0 17px #9afedf0c}
+#main .speaking .soundWave i{background:#ffd497}
+#main .soundPanel.inCall #hearing{font-size:14px;min-height:1.25rem}
+#main .inCall .cancelVoice{min-height:40px}
+#main .voiceGrid .inCall .recordRow{margin:1rem 0 1.3rem}
+#main .chat.hasChat .inCall .micb{width:3.75rem;height:3.75rem}
+#main .voiceGrid .hasChat .inCall .recordRow{margin:.65rem 0 .98rem}
+}
+@media screen and (max-width:365px){
+#main .talkModes button{padding-inline:.67rem;font-size:13px}
+#main .callBar{font-size:12px}
+#main .callBar button{padding:.35rem .5rem}
+}
+@media screen and (max-height:490px){
+#main .voiceGrid .inCall .recordRow{margin:.45rem 0}
+#main .voiceGrid .inCall .micb{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.recording .soundWave i{animation:none}}
+
+
 </style></head><body><div id="story" hidden></div>
 <aside id="side"><button class="brand" data-a="dock:brief" aria-label="سَنَد، الموجز">سَنَد</button><span class="city">بلدية عين زارة<small>نسخة تجريبية</small></span><button class="finder" aria-label="بحث" data-a="searchPanel"></button><button data-a="story" class="quickShow">العرض</button><button class="backStory" data-a="story">العودة للعرض</button><button aria-label="إغلاق القائمة" class="drawer" aria-expanded="false" aria-controls="nav" data-a="dismiss">×</button><div class="muni">بلدية عين زارة</div><nav id="nav" aria-label="الصفحات"></nav>
 <div class="side-foot"><button data-a="story">العرض التقديمي</button><button id="startTour" data-a="startTour">جولة في المنصة</button><button data-a="reset">إعادة ضبط التجربة</button><button data-a="share">رمز الهاتف</button></div></aside>
@@ -1902,7 +1934,7 @@ const SanadQA=(()=>{
  const taskWord=has(/تكليف|تكاليف المكتب|تكاليف اللي|المهام|مهام|مهمه|مسودات/);
  const policyWord=has(/قرار|مجلس/);
  const isProject=has(/مشروع|مشاريع/);
- const following=has(/علي من|علي مين|الدور|شن باقي|وبعدين|شن المطلوب|شن الخطو|مسوول|امتي|موعده|موعدها|شن دليلك|المصدر|علاش|وين وصل|شن صار فيه|شن وضعه|شن وضعها|شن حالته|شن ردوا|شن السبب|من يتابع|شكون يتابع|شن صار توا|وبالنسبه له|متابعته|شن اسمه|من ماسكه|من ماسكها|المستند|شن ناقص|شن صار بعدها|شن صار فيها|شن بنناقش|شن محاوره|جدول الاعمال/);
+ const following=has(/شكون عليه|من عليه|من يتابعها|من يتابع فيه|علي من|علي مين|الدور|شن باقي|وبعدين|شن المطلوب|شن الخطو|مسوول|امتي|موعده|موعدها|شن دليلك|المصدر|علاش|وين وصل|شن صار فيه|شن وضعه|شن وضعها|شن حالته|شن ردوا|شن السبب|من يتابع|شكون يتابع|شن صار توا|وبالنسبه له|متابعته|شن اسمه|من ماسكه|من ماسكها|المستند|شن ناقص|شن صار بعدها|شن صار فيها|شن بنناقش|شن محاوره|جدول الاعمال/);
  if(!n)return miss();
  if(has(/^(من |ومن |مين |شكون |وشكون )?(هو )?(ال)?مسوول( عليه| عليها| عن الملف| عن المتابعه| علي الملف| توا)?$/)&&!prev.type)return out('عن أيّ ملف تسأل؟ اذكر اسم الموضوع أو رقم الكتاب.',[['ملف التصريف','say:على من الدور في ملف التصريف'],['ملف الإنارة','say:وين وصل كتاب الإنارة']]);
  if(/^(السلام عليكم|اهلا|سلام|مرحبا|صباح الخير|صباح النور|هلا|شن حالك|كيف حالك|مسا الخير|مساء الخير)( يا سند)?$/.test(n))return out(L('أهلاً سيادة العميد. تبي نراجعوا مهام اليوم أو اجتماع غدوة؟','أهلاً سيادة العميد. هل نراجع مهام اليوم أم اجتماع الغد؟'),[['مهام اليوم','say:شن عندي اليوم'],['اجتماع الغد','say:شن عندي غدوة']]);
@@ -1929,10 +1961,15 @@ const SanadQA=(()=>{
  const fileInfo=i=>{
  if(i<0||!FILES[i])return miss();
  const f=fileRow(FILES[i],i),owner=S.own[f[0]]||f[4],ctx={type:'file',id:i};
+ if(has(/الدور|شكون عليه|من عليه|شكون يتابع|من يتابع|من ماسك|مسوول/)&&!has(/علاش|شن السبب|شن المطلوب/)){
+   const msg=owner==='بلا مسؤول'?L('توا الملف ما عنداش مسؤول محدّد.','لم يُحدّد مسؤول للملف.'):L('الدور تَوّا على ','المتابعة لدى ')+owner+'.';
+   const next=!i&&!S.linked&&!S.review&&S.st.water!=='ok'?L(' لازم يتأكّد إنّ الردّ يخصّ الصادر ٤١٧ لسنة ٢٠٢٦.',' يجب التحقّق من مطابقة الردّ مع الصادر ٤١٧ لسنة ٢٠٢٦.'):'';
+   return out(msg+next,!i?[['الوارد ٨٢١','doc:rep'],['مسار ٤١٧','go:trail']]:[[i<3?'ملف المشروع':'بطاقة المعاملة',i<3?'go:projects:'+i:'file:'+i]],ctx)
+ }
  if(!i){
- const status=S.st.water==='ok'?waterStatus(ly):S.review?L('الردّ عند مسؤول السجل للمراجعة.','أُحيل الردّ إلى مسؤول السجل للمراجعة.'):!S.linked?L('ما زال موظف الوارد يراجع الربط مع الصادر ٤١٧ لسنة ٢٠٢٦.','لم يؤكّد موظف الوارد بعد مطابقة الردّ مع الصادر ٤١٧ لسنة ٢٠٢٦.'):S.st.water==='hold'?'القرار مؤجّل.':L('تأكّد الربط، وتوا نستنّوا في اعتماد التكليف.','تأكّد الربط وبقي اعتماد التكليف.');
+ const status=S.st.water==='ok'?waterStatus(ly):S.review?L('الردّ عند مسؤول السجل للمراجعة.','أُحيل الردّ إلى مسؤول السجل للمراجعة.'):!S.linked?L('موظف الوارد ما زال يراجع الربط مع الصادر ٤١٧ لسنة ٢٠٢٦.','لم يؤكّد موظف الوارد بعد مطابقة الردّ مع الصادر ٤١٧ لسنة ٢٠٢٦.'):S.st.water==='hold'?'القرار مؤجّل.':L('تأكّد الربط، وتوا نستنّوا في اعتماد التكليف.','تأكّد الربط وبقي اعتماد التكليف.');
  if(has(/استلم|استلام|احاله|احالت|امتي وصل للوزار|متي وصل للوزار/))return out('استلمت الوزارة الكتاب يوم '+EV[2][0]+' وأحالته للإدارة الفنية يوم '+EV[3][0]+'. لا يوجد وصل مستقل يحدّد متى استلمته الإدارة.',[['وصل الوزارة','ev:2'],['إشعار الإحالة','ev:3']],ctx);
- return out(L('ردّ الإدارة الفنية وصل يوم ','وصل ردّ الإدارة الفنية يوم ')+EV[4][0]+L('، يبّوا كشف كميات محدّث. ','، وطلبت كشف كميات محدّثاً. ')+status+' '+L('الدور على ','المتابعة لدى ')+owner+'. '+(f[5]!=='لم يُحدّد'?'الموعد '+f[5]+'.':''),[['الوارد ٨٢١','doc:rep'],['مسار ٤١٧','go:trail'],...(!S.linked?[['المطابقة','go:match']]:[])],ctx)
+ return out(L('ردّ الإدارة الفنّية وصلنا يوم ','وصل ردّ الإدارة الفنية يوم ')+EV[4][0]+L('، ويبّوا كشف كمّيات محدّث. ','، وطلبت كشف كميات محدّثاً. ')+status+(ly&&status.includes(owner)?'':' '+L('الدور على ','المتابعة لدى ')+owner+'. ')+(f[5]!=='لم يُحدّد'?'الموعد '+f[5]+'.':''),[['الوارد ٨٢١','doc:rep'],['مسار ٤١٧','go:trail'],...(!S.linked?[['المطابقة','go:match']]:[])],ctx)
  }
  return out(f[1]+'، الصادر '+f[0]+'. '+f[3]+'. '+(owner==='بلا مسؤول'?L('ما تعيّنش مسؤول للملف','لم يُحدَّد مسؤول للملف'):L('المتابعة عند ','المتابعة لدى ')+owner)+'. الموعد '+f[5]+'.'+(f[6]?' تجاوز موعد المتابعة.':''),[[i<3?'ملف المشروع':'بطاقة المعاملة',i<3?'go:projects:'+i:'file:'+i],...(i<3?[['المستند','evidence:'+(i===1?'light':'school')]]:[])],ctx)
  };
@@ -1969,13 +2006,13 @@ const SanadQA=(()=>{
  const i=has(/مجلس|الثلاثاء|بعد غد|15 ديسمبر/)?1:prev.type==='meeting'&&following&&!has(/غدو|وزار/)?prev.id:0;
  if(has(/اليوم|الاربعاء|الخميس|الجمعه|السبت|امس/)||nums.some(x=>x<32&&x!==14&&x!==15))return out('لا يظهر اجتماع في الموعد المذكور ضمن جدول التجربة.',[['جدول الاجتماعات','go:meetings']]);
  const m=meetings[i],items=m.items().filter((_,j)=>O().chosen[i][j]);
- return out(L('عندك اجتماع مع ','الاجتماع مع ')+m.name+' يوم '+m.date+'. '+(items.length?'المحاور المختارة هي '+items.map(a=>a[0]).join('، ')+'.':'لم تُحدّد محاور بعد.')+(O().notes[i]?' نتيجة الاجتماع «'+O().notes[i]+'»':''),[['ملف الاجتماع','meet:'+i]],{type:'meeting',id:i})
+ return out(L('عندك اجتماع مع ','الاجتماع مع ')+m.name+' يوم '+m.date+'. '+(items.length?L('بنناقشوا ','المحاور المختارة هي ')+items.map(a=>a[0]).join('، ')+'.':L('ما حدّدناش المحاور بعد.','لم تُحدّد محاور بعد.'))+(O().notes[i]?' نتيجة الاجتماع «'+O().notes[i]+'»':''),[['ملف الاجتماع','meet:'+i]],{type:'meeting',id:i})
  }
  if(report||key==='pulse'&&!taskWord&&!policyWord||topic==='waste'&&!taskWord&&!policyWord&&!has(/محطه/)){
  if(topic==='school')return miss();
  const items=Object.entries(PULSE).filter(([k])=>!topic||topic===k).sort((a,b)=>b[1].n-a[1].n);
  const [k,p]=items[0];
- return out('خلال آخر ٢٤ ساعة في التجربة، '+items.map(([,v])=>v.t+' '+ar(v.n)).join('، ')+'. '+(has(/اسبوع|امس/)?'في اليوم السابق '+ar(p.w.at(-2))+' لموضوع '+p.t+'. ':'')+(S.visit[k]?'طُلبت معاينة ميدانية. ':'')+'هذه إشارات للرصد وليست بلاغات مؤكّدة.',[['نبض البلدية','go:pulse:'+k],['الموقع','go:map:'+p.pin]],{type:'pulse',id:k})
+ return out(L('في آخر ٢٤ ساعة، رصدنا ','خلال آخر ٢٤ ساعة في التجربة، ')+items.map(([,v])=>v.t+' '+ar(v.n)).join('، ')+'. '+(has(/اسبوع|امس/)?'في اليوم السابق '+ar(p.w.at(-2))+' لموضوع '+p.t+'. ':'')+(S.visit[k]?'طُلبت معاينة ميدانية. ':'')+L('هاذي إشارات للرصد، مش بلاغات مؤكّدة.','هذه إشارات للرصد وليست بلاغات مؤكّدة.'),[['نبض البلدية','go:pulse:'+k],['الموقع','go:map:'+p.pin]],{type:'pulse',id:k})
  }
  if(key==='handover'&&!following||has(/تسليم المهام|العميد الجديد|لا مسوول|ما عندها مسوول|بلا مسوول|بدون مسوول|غير مسند|غير مسوول|من غير مسوول|ما عندهاش مسوول/)){
  const un=FILES.filter(f=>f[4]==='بلا مسؤول'&&!S.own[f[0]]);
@@ -2048,7 +2085,7 @@ function say(q){
  S.chat.push({me:1,t:esc(q.trim().slice(0,400))},ans);
  if(S.chat.length>60)S.chat.splice(0,S.chat.length-60);
  render();if(compact.matches)$('.chat')?.scrollIntoView({block:'nearest'});
- if(S.readAloud)A.readAnswer(S.chat.length-1)
+ if(dialogue)talkBack();else if(S.readAloud)A.readAnswer(S.chat.length-1)
 }
 
 
@@ -2077,40 +2114,136 @@ Object.assign(lineIcons,voiceIcons);
 function plain(t){const box=document.createElement('textarea');box.innerHTML=t;return box.value}
 const noMic='اكتب سؤالك أو استخدم ميكروفون لوحة المفاتيح للإملاء.';
 function sayNote(t){S.voiceNote=t;const e=$('#voiceNote');if(e){e.textContent=t;e.hidden=!t}}
+// A user-initiated conversation owns a single stream. Each question gets its
+// own recorder, and no recorder runs while a response is spoken.
+let dialogue=null;
+const speechSupported=()=>!!(reader&&window.SpeechSynthesisUtterance);
+const canConverse=()=>mode()==='cloud'&&speechSupported()&&!!(window.AudioContext||window.webkitAudioContext);
+const conversational=()=>canConverse()&&!S.singleVoice&&!S.reviewVoice;
+function voiceChoice(){
+ const list=reader?.getVoices()||[];
+ const voices=list.filter(v=>/^ar(?:[-_]|$)/i.test(v.lang));
+ const local=voices.filter(v=>v.localService);
+ const pool=local.length?local:voices;
+ return {known:list.length>0,voice:voices.find(v=>/^ar[-_]LY/i.test(v.lang))||pool.find(v=>/^ar[-_]001/i.test(v.lang))||pool[0]}
+}
 function stopSpeaker(){
- if(utterance){utterance=null;reader?.cancel()}
+ const prev=utterance;utterance=null;
+ if(prev){clearTimeout(prev.timeout);try{reader.cancel()}catch{}}
  for(const b of document.querySelectorAll('[data-a^="readAnswer:"]')){b.innerHTML=icon('speaker')+'استماع';b.setAttribute('aria-pressed','false')}
 }
+function speakText(text,index,done,failed){
+ stopSpeaker();
+ const {known,voice}=voiceChoice();
+ if(!speechSupported()||known&&!voice)return failed('ما لقيناش صوت عربي على الجهاز. أضف صوتاً عربياً من إعدادات الهاتف أو استخدم «سؤال واحد».');
+ const sequence=text.replace(/\s+/g,' ').trim().match(/[^.!؟]+[.!؟]*/g)||[text];
+ const parts=[];
+ for(const sentence of sequence){
+   for(const word of sentence.trim().split(' ')){
+     if(!parts.length||parts.at(-1).length+word.length>145)parts.push(word);
+     else parts[parts.length-1]+=' '+word
+   }
+ }
+ const token=utterance={index};
+ function error(){
+   if(token!==utterance)return;
+   stopSpeaker();failed('تعذّر نطق الردّ. جرّب «استماع» أو تحقّق من إعدادات الصوت العربي في الجهاز.')
+ }
+ function next(){
+   if(token!==utterance)return;
+   clearTimeout(token.timeout);
+   if(!parts.length){utterance=null;stopSpeaker();done();return}
+   const u=token.speech=new SpeechSynthesisUtterance(parts.shift());
+   u.lang=voice?.lang||'ar-LY';u.rate=1;if(voice)u.voice=voice;
+   u.onend=()=>{if(token.speech===u)next()};
+   u.onerror=()=>{if(token.speech===u)error()};
+   token.timeout=setTimeout(error,30000);
+   try{reader.speak(u)}catch{error()}
+ }
+ const b=$('[data-a="readAnswer:'+index+'"]');
+ if(b&&!dialogue){b.innerHTML=icon('stop')+'إيقاف';b.setAttribute('aria-pressed','true')}
+ next()
+}
 A.readAnswer=i=>{
+ if(dialogue)return;
  const playing=utterance?.index===Number(i);stopSpeaker();if(playing||!S.chat[i])return;
- if(!reader||!window.SpeechSynthesisUtterance)return sayNote('قراءة الإجابة غير متاحة على هذا الجهاز.');
- const list=reader.getVoices(),arabic=list.filter(v=>/^ar(?:[-_]|$)/i.test(v.lang));
- if(list.length&&!arabic.length)return sayNote('لا يوجد صوت عربي متاح. أضف صوتاً عربياً من إعدادات الجهاز.');
- const u=new SpeechSynthesisUtterance(plain(S.chat[i].t));
- const voice=arabic.find(v=>/^ar-LY$/i.test(v.lang))||arabic.find(v=>v.localService)||arabic[0];
- u.lang=voice?.lang||'ar-SA';u.rate=.95;if(voice)u.voice=voice;
- utterance={index:Number(i),speech:u};
- const b=$('[data-a="readAnswer:'+i+'"]');if(b){b.innerHTML=icon('stop')+'إيقاف';b.setAttribute('aria-pressed','true')}
- u.onend=()=>{if(utterance?.speech===u)stopSpeaker()};
- u.onerror=()=>{if(utterance?.speech!==u)return;stopSpeaker();sayNote('تعذّرت القراءة الصوتية. تحقّق من توفّر صوت عربي في الجهاز.')};
- try{reader.speak(u)}catch{u.onerror()}
+ speakText(plain(S.chat[i].t),Number(i),()=>{},sayNote)
 };
+function muteDialogue(d,mute){
+ d?.stream?.getAudioTracks().forEach(t=>{t.enabled=!mute})
+}
+function endDialogue(note='',redraw=true){
+ const d=dialogue;if(!d)return;
+ dialogue=null;
+ clearTimeout(d.next);clearTimeout(d.limit);
+ stopSpeaker();releaseVoice();
+ d.stream?.getTracks().forEach(t=>t.stop());
+ if(d.audio)d.audio.close().catch(()=>{});
+ S.voiceNote=note;
+ if(redraw&&S.page==='voice')render()
+}
+A.endDialogue=()=>endDialogue('انتهت المحادثة وأُغلق الميكروفون.');
+function resumeDialogue(d){
+ if(dialogue!==d)return;
+ stopSpeaker();
+ const r=activeVoice;
+ if(!r)return endDialogue();
+ voiceStage(r,'gap','لحظة…');
+ clearTimeout(d.next);
+ d.next=setTimeout(()=>{
+   if(dialogue!==d)return;
+   if(document.hidden||!alive(r)||!d.stream?.active)return endDialogue('توقّفت المحادثة.');
+   releaseVoice();beginQuestion(d)
+ },420)
+}
+A.skipSpeech=()=>{if(dialogue&&activeVoice?.stage==='reply')resumeDialogue(dialogue)};
+function talkBack(){
+ const d=dialogue;
+ if(!d)return;
+ const index=S.chat.length-1,m=S.chat[index];
+ if(!m||m.me)return endDialogue();
+ muteDialogue(d,true);
+ S.listening=true;
+ const r=activeVoice={dialogue:d,stage:'reply',title:S.lang==='ly'?'سَنَد يردّ عليك':'سَنَد يجيب',partial:'الميكروفون مكتوم أثناء الردّ'};
+ voiceStage(r,r.stage,r.title);
+ const words=plain(m.t);
+ speakText(words,index,()=>resumeDialogue(d),note=>{if(dialogue===d)endDialogue(note)})
+}
+function acceptTurn(text){
+ const command=text.normalize('NFKC').replace(/[ـً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/[^\u0621-\u064a0-9 ]/g,' ').trim().replace(/\s+/g,' ').replace(/^يا سند /,'').replace(/ يا سند$/,'');
+ if(/^(?:يا \S+ )?(?:خلاص|بس خلاص|شكرا خلاص|وقف|توقف|سكّر|سكر|(?:وقف|سكر|انهي|انهيلي|نهي|انهاء) (?:المحادث[هة]|التسجيل|الصوت|الميكروفون)|مع السلام[هة])(?: يا \S+)?(?: شكرا| بارك الله فيك)?$/.test(command))return A.endDialogue();
+ if(/^(عاود|عاود تاني|عاود ثاني|عاود الرد|عاودلي|عود|عيد|عيدها|كرر|كرر الاجابة|عيد الاجابة)(?: يا \S+)?$/.test(command)&&S.chat.length)return talkBack();
+ say(text)
+}
+function beginQuestion(d){
+ stopSpeaker();S.listening=true;S.voiceNote='';S.failedSpeech=false;
+ const r=activeVoice={stage:'start',title:'بانتظار الميكروفون…',partial:'',dialogue:d};render();
+ if(mode()==='local'||mode()==='cloud')recordInput(r,mode()==='cloud');else nativeInput(r)
+}
+A.singleToggle=()=>{
+ if(activeVoice)return;
+ S.singleVoice=!S.singleVoice;S.voiceNote='';S.failedSpeech=false;stopSpeaker();render()
+};
+
 const hints=()=>S.lang==='ly'?['على من الدور في ملف التصريف؟','شن عندي غدوة؟','شن التكليفات المتأخرة؟','اعتمدوا مبلغ الـ٤٨٠ ألف؟','شن صار في الإنارة؟','قداش من قرار نفّذ المجلس؟','شن أكثر شكوى اليوم؟','شن الملفات اللي بلا مسؤول؟']:['من المسؤول عن الخطوة التالية في ملف التصريف؟','ما موعد اجتماع الغد؟','ما التكليفات المتأخرة؟','هل اعتُمد مبلغ ٤٨٠ ألف دينار؟','هل وصل كتاب الإنارة؟','كم قراراً نفّذ المجلس؟','ما أكثر الشكاوى اليوم؟','ما الملفات التي لا مسؤول لها؟'];
 V.voice=()=>{
  const chosen=mode(),local=chosen==='local',busy=activeVoice,canStop=busy?.stage==='listen',disabled=S.off||busy?'disabled':'';
  const history=S.chat.map((m,i)=>`<div class="msg ${m.me?'me':''}"><div>${m.t}</div>${m.a?'<div class="acts">'+m.a+'</div>':''}<div class="soundRow">${m.me?`<button data-a="editQuery:${i}" ${disabled}>${icon('edit')}تعديل</button>`:`<button data-a="readAnswer:${i}" aria-pressed="false" ${disabled}>${icon('speaker')}استماع</button>${i&&S.chat[i-1].me?`<button data-a="refreshQuery:${i-1}" ${disabled}>${icon('redo')}تحديث الإجابة</button>`:''}`}</div></div>`).join('');
  const prepare=local&&canRecord&&!modelLoaded&&!busy&&!S.off,keyboard=chosen==='keyboard'&&!S.off;
- const privacy=keyboard?'اضغط على خانة السؤال، ثم على ميكروفون لوحة المفاتيح إن توفّر.':chosen==='cloud'?'عند التحدّث، يُرسَل مقطع صوتي قصير إلى Cloudflare لتحويله إلى نص. استخدم بيانات تجريبية فقط.':local?(prepare?'التنزيل الأول نحو ١١٠ ميغابايت من Hugging Face وjsDelivr. يُفضّل استخدام واي فاي.':'يتحوّل صوتك إلى نص على الجهاز. اضغط مرّة ثانية عند انتهاء السؤال.'):'قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. استخدم بيانات تجريبية فقط.';
- const status=S.off?'المساعد متوقّف':busy?busy.title:keyboard?'إملاء السؤال أو كتابته':prepare?'تحويل الكلام إلى نص على جهازك':S.lang==='ly'?'اضغط واحكي مع سَنَد':'اضغط لطرح سؤال صوتي';
+ const privacy=keyboard?'اضغط على خانة السؤال، ثم على ميكروفون لوحة المفاتيح إن توفّر.':chosen==='cloud'?(conversational()?'بعد كل ردّ، يرجع سَنَد يسمعك تلقائياً. قل «خلاص» لإنهاء المحادثة.':'اضغط لإرسال سؤال صوتي واحد.'):local?(prepare?'التنزيل الأول نحو ١١٠ ميغابايت من Hugging Face وjsDelivr. يُفضّل استخدام واي فاي.':'يتحوّل صوتك إلى نص على الجهاز. اضغط مرّة ثانية عند انتهاء السؤال.'):'قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. استخدم بيانات تجريبية فقط.';
+ const status=S.off?'المساعد متوقّف':busy?busy.title:keyboard?'إملاء السؤال أو كتابته':prepare?'تحويل الكلام إلى نص على جهازك':conversational()?'اضغط لبدء المحادثة':S.lang==='ly'?'اضغط واحكي مع سَنَد':'اضغط لطرح سؤال صوتي';
+ const live=!!dialogue,auto=conversational(),speaking=busy?.stage==='reply';
+ const switcher=canConverse()&&!S.reviewVoice&&!live&&!busy&&!S.off?`<div class="talkModes" role="group" aria-label="طريقة السؤال"><button data-a="singleToggle" aria-pressed="${auto}" ${auto?'disabled':''}>محادثة صوتية</button><button data-a="singleToggle" aria-pressed="${!auto}" ${!auto?'disabled':''}>سؤال واحد</button></div>`:'';
  const wave='<span class="soundWave" aria-hidden="true">'+[9,15,24,11,29,39,24,12,26,16,10].map((h,i)=>`<i style="height:${h}px;animation-delay:-${i*.11}s"></i>`).join('')+'</span>';
  return head('اسأل سَنَد','',`<div class="seg" aria-label="لغة الإجابة">${[['ly','بالليبية'],['fs','بالفصحى']].map(([k,t])=>`<button data-a="lang:${k}" aria-pressed="${S.lang===k}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>`)+
  `<div class="voiceGrid"><section class="card chat ${history?'hasChat':''}">
- <div class="soundPanel ${busy?'recording':''}">
- <div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>
- ${prepare?`<div class="recordRow"><button class="localStart" data-a="prepareLocal">${icon('voiceDownload')}تجهيز الصوت على الجهاز</button></div>`:keyboard?'<div class="recordRow"><button class="localStart" data-a="focusQuestion">افتح لوحة المفاتيح</button></div>':`<div class="recordRow">${wave}<button data-a="mic" class="micb" aria-label="${canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop?'disabled':''}>${icon(canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>`}
+ <div class="soundPanel ${busy?'recording':''} ${live?'inCall':''} ${speaking?'speaking':''}">
+ ${live?`<div class="callBar"><span><i></i>محادثة صوتية</span><button data-a="endDialogue">${icon('stop')}إنهاء المحادثة</button></div>`:`<div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>`}
+ ${switcher}
+ ${prepare?`<div class="recordRow"><button class="localStart" data-a="prepareLocal">${icon('voiceDownload')}تجهيز الصوت على الجهاز</button></div>`:keyboard?'<div class="recordRow"><button class="localStart" data-a="focusQuestion">افتح لوحة المفاتيح</button></div>':`<div class="recordRow">${wave}<button data-a="${speaking?'skipSpeech':'mic'}" class="micb" aria-label="${speaking?'تخطّي الرد':canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop&&!speaking?'disabled':''}>${icon(speaking?'speaker':canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>`}
  ${prepare&&canHost?'<button class="switchCloud" data-a="useCloud">استخدم صوت سَنَد بدون تنزيل</button>':''}
  <strong id="voiceStatus"  role="status">${esc(status)}</strong>
- ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p><button class="cancelVoice" data-a="cancelVoice">إلغاء</button>`:`<small>${privacy}</small>`}
+ ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p>${live?(speaking?'<button class="cancelVoice" data-a="skipSpeech">تخطّي الردّ</button>':''):'<button class="cancelVoice" data-a="cancelVoice">إلغاء</button>'}`:`<small>${privacy}</small>${chosen==='cloud'?'<small class="voicePolicy">تُرسل المقاطع إلى Cloudflare. قد يستخدم جهازك خدمة نطق خارجية. للتجربة فقط.</small>':''}`}
  </div>
  <div role="status" id="voiceNote" ${S.voiceNote?'':'hidden'}>${esc(S.voiceNote||'')}${S.failedSpeech&&!busy&&!S.off?`<div class="voiceChoices">${chosen==='cloud'&&NativeSpeech?btn('جرّب إملاء المتصفّح','useBrowser','soft'):chosen!=='cloud'&&canHost?btn('العودة إلى صوت سَنَد','useCloud','soft'):''}${btn('اكتب أو أملِ سؤالك','focusQuestion','soft')}</div>`:''}</div>
  <div class="msgs" id="msgs" aria-live="polite" ${history?'':'hidden'}>${history}</div>
@@ -2121,11 +2254,12 @@ V.voice=()=>{
 };
 A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="formOffice" id="soundForm">
  <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${availableMode(v)?'':'disabled'}>${t}</option>`).join('')}</select></label>
+ <div><b>المحادثة الصوتية</b><br>بضغطة واحدة يسمع سَنَد سؤالك ويردّ بصوت عربي ويعود للاستماع. قل «عاود» لتكرار الردّ أو «خلاص» لإنهاء المحادثة. تتوقّف المحادثة عند الخروج أو الصمت، وبعد خمس دقائق كحد أقصى. تفعيل مراجعة النص يحوّل الميكروفون إلى سؤال واحد.</div>
  <div><b>صوت سَنَد</b><br>اسأل بالليبية من غير تنزيل نموذج. نرسل حتى ٢٠ ثانية من الصوت إلى Cloudflare لتحويله إلى نص، وتبقى سجلات التجربة في المتصفّح. يتوقّف التسجيل عند سكون الصوت أو بضغطك على زر الإيقاف. استخدم بيانات تجريبية فقط.</div>
  <div class="note"><b>التعرّف عبر المتصفّح</b><br>قد تعالج خدمة المتصفح الصوت خارج الجهاز. لا تحفظ المنصة التسجيل.</div>
  <div><b>على الجهاز</b><br>يُنزّل المتصفح نموذج Whisper ومكتباته من Hugging Face وjsDelivr عند الطلب (نحو ١١٠ ميغابايت). تجري معالجة الصوت على الجهاز. قد يتأخر التحويل على الهواتف الأقدم.</div>
  <label class="chk"><input type="checkbox" name="review" ${S.reviewVoice?'checked':''}>مراجعة النص قبل إرسال السؤال</label>
- <label class="chk"><input type="checkbox" name="speak" ${S.readAloud?'checked':''}>قراءة الإجابات تلقائياً بصوت الجهاز</label>
+ <label class="chk"><input type="checkbox" name="speak" ${S.readAloud?'checked':''}>قراءة الردود أيضاً عند الكتابة أو طرح سؤال واحد</label>
  <small>يتوقف توفر الصوت العربي على جهازك وقد تستخدم القراءة خدمة خارجية.</small>
  <button class="btn">حفظ الإعدادات</button></form>`);
  $('#soundForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements;S.speechMode=f.locale.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
@@ -2140,18 +2274,19 @@ function releaseVoice(){
  clearTimeout(r.timer);clearTimeout(r.deadline);closeMeter(r);r.controller?.abort();
  try{r.recognition?.abort()}catch{}
  if(r.recorder?.state==='recording')try{r.recorder.stop()}catch{}
- r.stream?.getTracks().forEach(t=>t.stop());
+ if(!r.dialogue)r.stream?.getTracks().forEach(t=>t.stop());else muteDialogue(r.dialogue,true);
  if(r.worker&&['load','decode'].includes(r.stage)){r.worker.terminate();modelLoaded=false;asrWorker=null}
 }
 function finishVoice(r,transcript='',error=''){
  if(!alive(r))return;
  r.stage='done';releaseVoice();
  const text=transcript.trim().slice(0,400);
- if(!text||error){S.failedSpeech=true;S.voiceNote=error||'لم أسمع سؤالاً واضحاً. أعد المحاولة أو استخدم الإملاء من لوحة المفاتيح.';render();return}
+ if(!text||error){if(r.dialogue)endDialogue('',false);S.failedSpeech=true;S.voiceNote=error||'لم أسمع سؤالاً واضحاً. أعد المحاولة أو استخدم الإملاء من لوحة المفاتيح.';render();return}
  if(S.reviewVoice||S.question?.trim()){
+ if(r.dialogue)endDialogue('',false);
  S.question=[S.question,text].filter(Boolean).join(' ').slice(0,400);S.voiceNote='راجع النص ثم اضغط «إرسال».';render();$('#ask input')?.scrollIntoView({block:'nearest'});return
  }
- say(text)
+ if(r.dialogue)acceptTurn(text);else say(text)
 }
 function voiceStage(r,stage,title){
  if(!alive(r))return;
@@ -2162,7 +2297,7 @@ A.useBrowser=()=>{if(!activeVoice&&NativeSpeech){S.speechMode='ar-LY';S.failedSp
 A.useCloud=()=>{if(!activeVoice&&canHost){S.speechMode='cloud';S.failedSpeech=false;S.voiceNote='';render()}};
 A.focusQuestion=()=>$('#ask input')?.focus();
 A.prepareLocal=()=>{if(!activeVoice&&mode()==='local'&&!modelLoaded&&canRecord)A.mic()};
-A.cancelVoice=()=>{releaseVoice();S.voiceNote='';if(S.page==='voice')render()};
+A.cancelVoice=()=>{if(dialogue)return A.endDialogue();releaseVoice();S.voiceNote='';if(S.page==='voice')render()};
 function nativeInput(r){
  const fail=why=>{
  if(!alive(r))return;
@@ -2194,7 +2329,7 @@ function stopInput(r){
  if(!alive(r)||r.stage!=='listen')return;
  clearTimeout(r.timer);closeMeter(r);voiceStage(r,'finishing','جارٍ تحويل كلامك إلى نص…');
  if(r.recognition){try{r.recognition.stop()}catch{}r.timer=setTimeout(()=>finishVoice(r,r.partial),4000)}
- if(r.recorder){try{r.recorder.stop()}catch{finishVoice(r)}r.stream.getTracks().forEach(t=>t.stop())}
+ if(r.recorder){try{r.recorder.stop()}catch{finishVoice(r)}if(r.dialogue)muteDialogue(r.dialogue,true);else r.stream.getTracks().forEach(t=>t.stop())}
 }
 
 
@@ -2242,14 +2377,16 @@ function workerAction(r,samples){
 }
 function closeMeter(r){
  clearInterval(r.meter);
- if(r.audio){r.audio.close().catch(()=>{});r.audio=null}
+ try{r.input?.disconnect()}catch{}
+ if(r.audio&&!r.dialogue)r.audio.close().catch(()=>{});
+ r.audio=null
 }
 function watchSilence(r){
  if(!r.audio)return;
  try{
  const meter=r.audio.createAnalyser();
  meter.fftSize=2048;
- const input=r.audio.createMediaStreamSource(r.stream);input.connect(meter);
+ const input=r.input=r.audio.createMediaStreamSource(r.stream);input.connect(meter);
  const samples=new Float32Array(meter.fftSize);
  let peak=0,audible=0,last=0;
  r.meter=setInterval(()=>{
@@ -2259,8 +2396,8 @@ function watchSilence(r){
    const rms=Math.sqrt(power/samples.length);
    peak=Math.max(rms,peak*.985);
    if(rms>Math.max(.012,peak*.075)){
-     audible++;last=performance.now();
-   }else if(audible>=3&&performance.now()-last>1650)stopInput(r)
+     audible++;last=performance.now();if(audible>=3)r.heard=true;
+   }else if(audible>=3&&performance.now()-last>(r.dialogue?1150:1650))stopInput(r)
  },90)
  }catch{closeMeter(r)}
 }
@@ -2282,7 +2419,7 @@ async function cloudInput(r,samples){
  }catch{finishVoice(r,'','تعذّر تحويل الصوت. تحقّق من الإنترنت وجرّب مرّة ثانية أو استخدم إملاء لوحة المفاتيح.')}
 }
 async function recordInput(r,cloud){
- if(cloud){
+ if(r.dialogue){r.audio=r.dialogue.audio;r.audio.resume().catch(()=>{})}else if(cloud){
  try{
  const AC=window.AudioContext||window.webkitAudioContext;
  if(AC){r.audio=new AC();r.audio.resume().catch(()=>{})}
@@ -2293,14 +2430,22 @@ async function recordInput(r,cloud){
  }
  try{
  r.deadline=setTimeout(()=>finishVoice(r,'','انتهت مهلة الميكروفون. أعد المحاولة.'),45000);
- const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+ const d=r.dialogue;
+ const stream=d?.stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
  if(!alive(r)){stream.getTracks().forEach(t=>t.stop());return}
+ if(d){
+   if(!d.stream){
+     d.stream=stream;
+     stream.getAudioTracks()[0].onended=()=>{if(dialogue===d)endDialogue('انقطع اتصال الميكروفون.')};
+   }
+   muteDialogue(d,false)
+ }
  r.stream=stream;const rec=r.recorder=new MediaRecorder(stream),chunks=[];
  rec.ondataavailable=e=>{if(alive(r)&&e.data.size)chunks.push(e.data)};
  rec.onerror=()=>finishVoice(r,'','تعذّر إكمال التسجيل. '+noMic);
  rec.onstop=async()=>{
  if(!alive(r))return;
- stream.getTracks().forEach(t=>t.stop());
+ if(d)muteDialogue(d,true);else stream.getTracks().forEach(t=>t.stop());
  try{
  const buffer=await new Blob(chunks,{type:rec.mimeType}).arrayBuffer();
  const decoder=new OfflineAudioContext(1,16000,16000);
@@ -2313,19 +2458,27 @@ async function recordInput(r,cloud){
  }catch{finishVoice(r,'','تعذّرت قراءة التسجيل. '+noMic)}
  };
  rec.start();voiceStage(r,'listen',cloud?(S.lang==='ly'?'نسمع فيك…':'تفضّل بسؤالك…'):'تكلّم، ثم اضغط للإيقاف · ٢٠ ثانية كحد أقصى');
- if(cloud){watchSilence(r);r.partial='توقّف عن الكلام أو اضغط لإنهاء السؤال · ٢٠ ثانية كحد أقصى';if($('#hearing'))$('#hearing').textContent=r.partial}
- r.timer=setTimeout(()=>stopInput(r),20000)
+ if(cloud){watchSilence(r);r.partial=d?'تكلّم، أو قل «عاود» أو «خلاص»':'توقّف عن الكلام أو اضغط لإنهاء السؤال · ٢٠ ثانية كحد أقصى';if($('#hearing'))$('#hearing').textContent=r.partial}
+ r.timer=setTimeout(()=>{
+   if(d&&!r.heard&&alive(r))return endDialogue('توقّفت المحادثة بعد فترة صمت. اضغط للبدء من جديد.');
+   stopInput(r)
+ },20000)
  }catch(e){finishVoice(r,'',e.name==='NotAllowedError'?'اسمح باستخدام الميكروفون من إعدادات الموقع. '+noMic:'تعذّر فتح الميكروفون. '+noMic)}
 }
 A.mic=()=>{
  if(S.off||S.page!=='voice')return;
  if(mode()==='keyboard')return A.focusQuestion();
  if(activeVoice)return stopInput(activeVoice);
- stopSpeaker();S.listening=true;S.voiceNote='';S.failedSpeech=false;
- const r=activeVoice={stage:'start',title:'بانتظار الميكروفون…',partial:''};render();
- if(mode()==='local'||mode()==='cloud')recordInput(r,mode()==='cloud');else nativeInput(r)
+ if(conversational()&&!S.question?.trim()){
+   if(voiceChoice().known&&!voiceChoice().voice)return sayNote('لا يوجد صوت عربي على الجهاز. اختر «سؤال واحد» أو أضف صوتاً عربياً من الإعدادات.');
+   let audio;
+   try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{return sayNote('المحادثة غير متاحة هنا. جرّب «سؤال واحد».')}
+   const d=dialogue={audio};
+   d.limit=setTimeout(()=>{if(dialogue===d)endDialogue('انتهت جلسة الخمس دقائق. اضغط للبدء من جديد.')},300000)
+ }
+ beginQuestion(dialogue)
 };
-function silence(){stopSpeaker();releaseVoice()}
+function silence(){if(dialogue)endDialogue('',false);stopSpeaker();releaseVoice()}
 for(const name of ['menu','story','step','startTour','doReset','reset','net','go','searchPanel','lang','endTour']){
  const prev=A[name];A[name]=(...args)=>{
  if(S.page==='voice'){
@@ -2335,8 +2488,13 @@ for(const name of ['menu','story','step','startTour','doReset','reset','net','go
  }
 }
 document.addEventListener('click',e=>{
- if(S.page!=='voice'||!utterance)return;
+ if(S.page!=='voice')return;
  const el=e.target.closest('[data-a]');
+ if(dialogue){
+   if(el&&!el.disabled&&!['mic','skipSpeech','endDialogue','cancelVoice'].includes(el.dataset.a))endDialogue('',true);
+   return
+ }
+ if(!utterance)return;
  if(el&&!el.dataset.a.startsWith('readAnswer:')&&!el.dataset.a.startsWith('say:')&&!el.dataset.a.startsWith('refreshQuery:'))stopSpeaker()
 },true);
 function interruptVoice(){if(S.page!=='voice')return;const redraw=!!activeVoice;silence();if(redraw)render()}
