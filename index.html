@@ -1172,6 +1172,13 @@ body:not(.fromStory) #side:not(.expanded) .quickShow,body.fromStory #side:not(.e
 }
 
 
+@media screen{
+#main .voiceGrid .localStart{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:#ffd491;color:#073b3c;padding:.75rem 1.2rem;border:1px solid #ffe3b6;box-shadow:0 0 0 6px #f6d89716;border-radius:1rem;font:650 1rem/1.65 'Sanad Kufi';min-height:54px}
+#main .voiceGrid .localStart .glyph{width:1.5rem;height:1.5rem;flex:none}
+#main .voiceGrid .localStart:hover{background:#ffe5b8}
+#main .voiceGrid .localStart:focus-visible{outline:3px solid white;outline-offset:3px}
+}
+
 </style></head><body><div id="story" hidden></div>
 <aside id="side"><button class="brand" data-a="dock:brief" aria-label="سَنَد، الموجز">سَنَد</button><span class="city">بلدية عين زارة<small>نسخة تجريبية</small></span><button class="finder" aria-label="بحث" data-a="searchPanel"></button><button data-a="story" class="quickShow">العرض</button><button class="backStory" data-a="story">العودة للعرض</button><button aria-label="إغلاق القائمة" class="drawer" aria-expanded="false" aria-controls="nav" data-a="dismiss">×</button><div class="muni">بلدية عين زارة</div><nav id="nav" aria-label="الصفحات"></nav>
 <div class="side-foot"><button data-a="story">العرض التقديمي</button><button id="startTour" data-a="startTour">جولة في المنصة</button><button data-a="reset">إعادة ضبط التجربة</button><button data-a="share">رمز الهاتف</button></div></aside>
@@ -2046,9 +2053,11 @@ const NativeSpeech=window.SpeechRecognition||window.webkitSpeechRecognition;
 const reader=window.speechSynthesis;
 const canRecord=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.Worker&&window.WebAssembly&&window.OfflineAudioContext);
 const speechModes=[['ar-LY','العربية الليبية'],['ar-SA','العربية السعودية'],['ar-EG','العربية المصرية'],['ar-TN','العربية التونسية'],['local','على الجهاز · Whisper']];
-const mode=()=>S.speechMode||(NativeSpeech?'ar-LY':'local');
+const localLink=new URLSearchParams(location.search).get('speech')==='local';
+const mode=()=>S.speechMode||(!NativeSpeech||canRecord&&(localLink||modelLoaded)?'local':'ar-LY');
 let activeVoice=null,utterance=null,asrWorker=null,modelLoaded=false;
 const voiceIcons={
+ voiceDownload:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
  mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
  speaker:'M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
  settings:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
@@ -2080,18 +2089,19 @@ const hints=()=>S.lang==='ly'?['على من الدور في ملف التصري�
 V.voice=()=>{
  const chosen=mode(),local=chosen==='local',busy=activeVoice,canStop=busy?.stage==='listen',disabled=S.off||busy?'disabled':'';
  const history=S.chat.map((m,i)=>`<div class="msg ${m.me?'me':''}"><div>${m.t}</div>${m.a?'<div class="acts">'+m.a+'</div>':''}<div class="soundRow">${m.me?`<button data-a="editQuery:${i}" ${disabled}>${icon('edit')}تعديل</button>`:`<button data-a="readAnswer:${i}" aria-pressed="false" ${disabled}>${icon('speaker')}استماع</button>${i&&S.chat[i-1].me?`<button data-a="refreshQuery:${i-1}" ${disabled}>${icon('redo')}تحديث الإجابة</button>`:''}`}</div></div>`).join('');
- const privacy=local?'يحوّل الجهاز صوتك إلى نص محلياً. '+(!modelLoaded?'التنزيل من Hugging Face وjsDelivr. يُفضّل استخدام واي فاي.':'النموذج جاهز.'):'قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. استخدم بيانات تجريبية فقط.';
- const status=S.off?'المساعد متوقّف':busy?busy.title:local&&!modelLoaded?'تنزيل نموذج الصوت · نحو ١١٠ م.ب':S.lang==='ly'?'اضغط واحكي مع سَنَد':'اضغط لطرح سؤال صوتي';
+ const prepare=local&&canRecord&&!modelLoaded&&!busy&&!S.off,keyboard=local&&!canRecord&&!S.off;
+ const privacy=keyboard?noMic:local?(prepare?'التنزيل الأول نحو ١١٠ ميغابايت من Hugging Face وjsDelivr. يُفضّل استخدام واي فاي.':'يتحوّل صوتك إلى نص على الجهاز. اضغط مرّة ثانية عند انتهاء السؤال.'):'قد يرسل المتصفح صوتك إلى خدمة التعرّف على الكلام. استخدم بيانات تجريبية فقط.';
+ const status=S.off?'المساعد متوقّف':busy?busy.title:keyboard?'الإملاء متاح من لوحة المفاتيح إن كانت تدعمه':prepare?'تحويل الكلام إلى نص على جهازك':S.lang==='ly'?'اضغط واحكي مع سَنَد':'اضغط لطرح سؤال صوتي';
  const wave='<span class="soundWave" aria-hidden="true">'+[9,15,24,11,29,39,24,12,26,16,10].map((h,i)=>`<i style="height:${h}px;animation-delay:-${i*.11}s"></i>`).join('')+'</span>';
  return head('اسأل سَنَد','',`<div class="seg" aria-label="لغة الإجابة">${[['ly','بالليبية'],['fs','بالفصحى']].map(([k,t])=>`<button data-a="lang:${k}" aria-pressed="${S.lang===k}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>`)+
  `<div class="voiceGrid"><section class="card chat ${history?'hasChat':''}">
  <div class="soundPanel ${busy?'recording':''}">
  <div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>
- <div class="recordRow">${wave}<button data-a="mic" class="micb" aria-label="${canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop?'disabled':''}>${icon(canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>
+ ${prepare?`<div class="recordRow"><button class="localStart" data-a="prepareLocal">${icon('voiceDownload')}تجهيز الصوت على الجهاز</button></div>`:keyboard?'':`<div class="recordRow">${wave}<button data-a="mic" class="micb" aria-label="${canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop?'disabled':''}>${icon(canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>`}
  <strong id="voiceStatus" role="status">${esc(status)}</strong>
  ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p><button class="cancelVoice" data-a="cancelVoice">إلغاء</button>`:`<small>${privacy}</small>`}
  </div>
- <div role="status" id="voiceNote" ${S.voiceNote?'':'hidden'}>${esc(S.voiceNote||'')}${S.failedSpeech&&!busy&&!S.off?btn('تغيير طريقة التعرّف','soundSetup','soft'):''}</div>
+ <div role="status" id="voiceNote" ${S.voiceNote||keyboard?'':'hidden'}>${esc(S.voiceNote||'')}${(S.failedSpeech||keyboard)&&!busy&&!S.off?btn('اكتب أو أملِ سؤالك','focusQuestion','soft'):''}</div>
  <div class="msgs" id="msgs" aria-live="polite" ${history?'':'hidden'}>${history}</div>
  <form class="mic" id="ask"><input name="q" type="text" aria-label="نص السؤال" enterkeyhint="send" placeholder="${S.off?'بانتظار عودة الاتصال':'اكتب سؤالك هنا…'}" maxlength="400" value="${esc(S.question||'')}" autocomplete="off" ${disabled}><button class="btn" ${disabled}>إرسال ${icon('arrow')}</button></form>
  </section>
@@ -2099,7 +2109,7 @@ V.voice=()=>{
  <p class="sub">يقرأ سَنَد سجلات التجربة في هذه الجلسة فقط. راجع المصدر المرفق قبل اتخاذ قرار. لا يرسل المساعد مراسلات ولا يعتمد إجراءات.</p></div></div>`
 };
 A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="formOffice" id="soundForm">
- <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${v!=='local'&&!NativeSpeech?'disabled':''}>${t}</option>`).join('')}</select></label>
+ <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${(v==='local'?!canRecord:!NativeSpeech)?'disabled':''}>${t}</option>`).join('')}</select></label>
  <small>إذا لم يتعرّف المتصفّح على لهجتك، جرّب إعداداً عربياً آخر أو اختر «على الجهاز».</small>
  <div class="note"><b>التعرّف عبر المتصفّح</b><br>قد تعالج خدمة المتصفح الصوت خارج الجهاز. لا تحفظ المنصة التسجيل.</div>
  <div><b>على الجهاز</b><br>يُنزّل المتصفح نموذج Whisper ومكتباته من Hugging Face وjsDelivr عند الطلب (نحو ١١٠ ميغابايت). تجري معالجة الصوت على الجهاز. قد يتأخر التحويل على الهواتف الأقدم.</div>
@@ -2137,20 +2147,27 @@ function voiceStage(r,stage,title){
  r.stage=stage;r.title=title;render();
  $('.soundPanel')?.scrollIntoView({block:'nearest'})
 }
+A.focusQuestion=()=>$('#ask input')?.focus();
+A.prepareLocal=()=>{if(!activeVoice&&mode()==='local'&&!modelLoaded&&canRecord)A.mic()};
 A.cancelVoice=()=>{releaseVoice();S.voiceNote='';if(S.page==='voice')render()};
 function nativeInput(r){
- const fail=why=>{const reasons={
+ const fail=why=>{
+ if(!alive(r))return;
+ const reason={
  'no-speech':'لم يُلتقط صوت واضح. حاول مرة أخرى في مكان أهدأ.',
  'not-allowed':'لم يُسمح بالميكروفون. اسمح باستخدامه من إعدادات الموقع.',
- 'service-not-allowed':'خدمة الإملاء غير متاحة. جرّب «على الجهاز» من إعدادات الصوت.',
- 'audio-capture':'تعذّر فتح الميكروفون. تحقّق من الإذن وأغلق أي تطبيق آخر يستخدمه.',
- 'language-not-supported':'هذه اللهجة غير مدعومة هنا. اختر لغة عربية أخرى أو «على الجهاز» من إعدادات الصوت.',
- network:'تعذّر الاتصال بخدمة الصوت. جرّب «على الجهاز» من إعدادات الصوت.'
- };finishVoice(r,'',(reasons[why]||'تعذّر التعرّف على الصوت. جرّب «على الجهاز» من إعدادات الصوت.')+' '+noMic)};
+ 'audio-capture':'تعذّر فتح الميكروفون. تحقّق من الإذن وأغلق أي تطبيق آخر يستخدمه.'
+ }[why];
+ if(reason||!canRecord)return finishVoice(r,'',(reason||'خدمة الصوت غير متاحة في هذا المتصفّح.')+' '+noMic);
+ const notice=why==='language-not-supported'?'المتصفّح لا يدعم اللهجة المختارة.':'خدمة صوت المتصفّح غير متاحة.';
+ S.speechMode='local';
+ finishVoice(r,'',notice+' '+(modelLoaded?'حوّلنا التعرّف إلى جهازك. اضغط الميكروفون وأعد سؤالك.':'اضغط «تجهيز الصوت على الجهاز» ثم أعد سؤالك بالميكروفون.'));
+ $('.soundPanel')?.scrollIntoView({block:'nearest'})
+ };
  try{
  const rec=r.recognition=new NativeSpeech();
  rec.lang=mode();rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
- rec.onstart=()=>{if(!alive(r))return;voiceStage(r,'listen','نسمع فيك… اضغط عند الانتهاء');r.timer=setTimeout(()=>stopInput(r),16000)};
+ rec.onstart=()=>{if(!alive(r))return;clearTimeout(r.deadline);voiceStage(r,'listen','نسمع فيك… اضغط عند الانتهاء');r.timer=setTimeout(()=>stopInput(r),16000)};
  rec.onresult=e=>{
  if(!alive(r))return;
  const parts=Array.from(e.results);r.partial=parts.map(x=>x[0].transcript).join(' ').trim();
@@ -2159,7 +2176,7 @@ function nativeInput(r){
  };
  rec.onerror=e=>fail(e.error);rec.onnomatch=()=>fail('no-speech');
  rec.onend=()=>{if(alive(r))finishVoice(r,r.partial)};
- r.deadline=setTimeout(()=>fail('timeout'),26000);rec.start()
+ r.deadline=setTimeout(()=>fail('timeout'),12000);rec.start()
  }catch{fail('service-not-allowed')}
 }
 function stopInput(r){
@@ -2204,8 +2221,8 @@ function workerAction(r,samples){
  worker.onerror=fail;worker.onmessage=({data})=>{
  if(!alive(r))return;
  if(data.error)return fail();
- if(data.mb){const label=$('#voiceStatus');if(label)label.textContent='تجهيز نموذج الصوت · '+ar(data.mb)+' م.ب';return}
- if(data.ready){modelLoaded=true;r.stage='done';releaseVoice();S.voiceNote='النموذج جاهز. اضغط على الميكروفون وابدأ الكلام.';render();return}
+ if(data.mb){const label=$('#voiceStatus');r.title='جارٍ التجهيز · تم تنزيل '+ar(data.mb)+' م.ب';if(label)label.textContent=r.title;return}
+ if(data.ready){modelLoaded=true;r.stage='done';releaseVoice();S.voiceNote='الصوت جاهز. اضغط على الميكروفون وابدأ الكلام.';render();return}
  finishVoice(r,data.text)
  };
  clearTimeout(r.deadline);r.deadline=setTimeout(fail,samples?60000:240000);
