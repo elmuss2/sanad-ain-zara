@@ -1217,6 +1217,14 @@ body:not(.fromStory) #side:not(.expanded) .quickShow,body.fromStory #side:not(.e
 @media (prefers-reduced-motion:reduce){.recording .soundWave i{animation:none}}
 
 
+@media screen{
+#soundForm .speakerPicker:not([hidden]){display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
+#soundForm .speakerPicker label{flex:1;min-width:9rem;}
+#soundForm .speakerPicker button{min-height:46px;font-size:.94rem;padding-inline:.88rem;white-space:nowrap}
+#soundForm #voiceSampleNote:empty{display:none}
+#soundForm #voiceSampleNote{color:#914128}
+}
+
 </style></head><body><div id="story" hidden></div>
 <aside id="side"><button class="brand" data-a="dock:brief" aria-label="سَنَد، الموجز">سَنَد</button><span class="city">بلدية عين زارة<small>نسخة تجريبية</small></span><button class="finder" aria-label="بحث" data-a="searchPanel"></button><button data-a="story" class="quickShow">العرض</button><button class="backStory" data-a="story">العودة للعرض</button><button aria-label="إغلاق القائمة" class="drawer" aria-expanded="false" aria-controls="nav" data-a="dismiss">×</button><div class="muni">بلدية عين زارة</div><nav id="nav" aria-label="الصفحات"></nav>
 <div class="side-foot"><button data-a="story">العرض التقديمي</button><button id="startTour" data-a="startTour">جولة في المنصة</button><button data-a="reset">إعادة ضبط التجربة</button><button data-a="share">رمز الهاتف</button></div></aside>
@@ -2081,7 +2089,7 @@ const SanadQA=(()=>{
 function reply(q){return SanadQA.answer(q)}
 function say(q){
  if(S.off||S.listening||!q.trim())return;S.failedSpeech=false;
- stopSpeaker();S.voiceNote='';const ans=reply(q.trim().slice(0,400));ans.previous=S.context;S.context=ans.ctx;
+ stopSpeaker();S.voiceNote='';const ans=reply(q.trim().slice(0,400));ans.dialect=S.lang;ans.previous=S.context;S.context=ans.ctx;
  S.chat.push({me:1,t:esc(q.trim().slice(0,400))},ans);
  if(S.chat.length>60)S.chat.splice(0,S.chat.length-60);
  render();if(compact.matches)$('.chat')?.scrollIntoView({block:'nearest'});
@@ -2118,7 +2126,7 @@ function sayNote(t){S.voiceNote=t;const e=$('#voiceNote');if(e){e.textContent=t;
 // own recorder, and no recorder runs while a response is spoken.
 let dialogue=null;
 const speechSupported=()=>!!(reader&&window.SpeechSynthesisUtterance);
-const canConverse=()=>mode()==='cloud'&&speechSupported()&&!!(window.AudioContext||window.webkitAudioContext);
+const canConverse=()=>mode()==='cloud'&&(narrator()!=='device'||speechSupported())&&!!(window.AudioContext||window.webkitAudioContext);
 const conversational=()=>canConverse()&&!S.singleVoice&&!S.reviewVoice;
 function voiceChoice(){
  const list=reader?.getVoices()||[];
@@ -2129,10 +2137,10 @@ function voiceChoice(){
 }
 function stopSpeaker(){
  const prev=utterance;utterance=null;
- if(prev){clearTimeout(prev.timeout);try{reader.cancel()}catch{}}
+ if(prev){abortSpeech(prev);if(prev.index===-1)previewLabel("جرّب الصوت");if(prev.speech)try{reader.cancel()}catch{}}
  for(const b of document.querySelectorAll('[data-a^="readAnswer:"]')){b.innerHTML=icon('speaker')+'استماع';b.setAttribute('aria-pressed','false')}
 }
-function speakText(text,index,done,failed){
+function speakDevice(text,index,done,failed){
  stopSpeaker();
  const {known,voice}=voiceChoice();
  if(!speechSupported()||known&&!voice)return failed('ما لقيناش صوت عربي على الجهاز. أضف صوتاً عربياً من إعدادات الهاتف أو استخدم «سؤال واحد».');
@@ -2164,6 +2172,161 @@ function speakText(text,index,done,failed){
  if(b&&!dialogue){b.innerHTML=icon('stop')+'إيقاف';b.setAttribute('aria-pressed','true')}
  next()
 }
+// Preserve the written answer and format municipal shorthand for the listener.
+function spokenReply(text,libyan){
+ let reply=text.replace(/(\d+|[٠-٩]+)\s*\/\s*(٢٠٢[٥٦]|202[56])(?=\D|$)/g,'$1 لسنة $2')
+   .replace(/[·•]/g,'، ').replace(/([٠-٩\d])\s*د\.ل\.?/g,'$1 دينار')
+   .replace(/[ \t]+/g,' ').trim();
+ if(!libyan)return reply;
+ const forms=[
+   [/^عدد التكليفات المتأخرة ١\./,'عندنا تكليف واحد متأخّر.'],
+   [/^عدد التكليفات المتأخرة ٠\./,'ما عندناش تكليفات متأخّرة.'],
+   [/^عدد التكليفات المتأخرة ([٠-٩]+)\./,'عندنا $1 تكليفات متأخّرة.'],
+   [/^عدد الملفات التي تنتظر قراراً ٠\./,'ما فيش ملفّات تستنّى في قرارك.'],
+   [/^عدد الملفات التي تنتظر قراراً ١،/,'فيه ملف واحد يستنّى في قرارك،'],
+   [/^عدد الملفات التي تنتظر قراراً ([٠-٩]+)،/,'فيه $1 ملفّات تستنّى في قرارك،'],
+   [/^عدد الملفات بلا مسؤول ٢،/,'فيه ملفّين ما عندهمش مسؤول،'],
+   [/^عدد الملفات بلا مسؤول ١،/,'فيه ملف واحد ما عنداش مسؤول،'],
+   [/^عدد الملفات بلا مسؤول ٠\./,'كلّ ملف عنده مسؤول.'],
+   [/^الموجز يعرض /,'حسب الموجز، عندنا '],
+   [/^كملنا ١ من ٣ قرارات، وهي /,'كمّلنا قرار واحد من ثلاثة، وهو '],
+   [/الـ٤٨٠ ألف دينار تقدير أوّلي/,'التقدير الأوّلي أربعمية وثمانين ألف دينار'],
+   [/ما فيش في الملف ما يثبت اعتماد المبلغ أو صرفه/,'ما لقيناش في الملف شي يثبت إنّهم اعتمدوا المبلغ أو صرفوه'],
+   [/خرج المظروف ولم يصل الوصل/,'المظروف طلع، لكن وصل الاستلام ما جاش لحدّ تَوّا'],
+   [/تجاوز موعد المتابعة/,'فات موعد المتابعة'],
+   [/لم يقدّم المكتب دليل الإنجاز بعد/,'المكتب ما قدّمش دليل الإنجاز لحدّ تَوّا'],
+   [/الساعة ١٠ صباحاً/g,'الساعة عَشْرة الصبح'],
+   [/غداً/g,'غُدوة'],
+   [/غدوة/g,'غُدوة'],
+   [/يوم الاثنين ١٤ ديسمبر/g,'يوم الاثنين، أربعتاش ديسمبر'],
+   [/١٠ ديسمبر/g,'عَشْرة ديسمبر'],
+   [/الصادر ٤١٧(?=\D|$)/g,'الصادر رقم أربعمية وسبعتاش'],
+   [/الصادر ٤٨٨(?=\D|$)/g,'الصادر رقم أربعمية وثمانية وثمانين'],
+   [/الوارد ٨٢١(?=\D|$)/g,'الوارد رقم ثمانمية وواحد وعشرين'],
+   [/(لسنة |ديسمبر )٢٠٢٦(?=\D|$)/g,'$1ألفين وستّة وعشرين'],
+   [/(لسنة |ديسمبر )٢٠٢٥(?=\D|$)/g,'$1ألفين وخمسة وعشرين']
+ ];
+ for(const [pattern,wording] of forms)reply=reply.replace(pattern,wording);
+ return reply
+}
+
+// A credential-free readiness check. Never send a reply for synthesis unless
+// the service was provisioned and its use was disclosed before the user spoke.
+let azureReady=false,voiceChecked=false;
+function checkNarrators(){
+ if(voiceChecked||mode()==='local'||!window.AbortController||!SpeechAudio||S.off)return;
+ voiceChecked=true;
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);
+ fetch(voiceEndpoint.replace(/transcribe$/,'voices'),{credentials:'omit',signal:ctrl.signal,referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'})
+ .then(res=>res.ok?res.json():null)
+ .then(info=>{
+   if(info?.available!==true)return;
+   if(dialogue||activeVoice||utterance||$('#soundForm')){voiceChecked=false;return}
+   azureReady=true;
+   if(S.page==='voice'&&!S.off&&!$('#ask input:focus'))render()
+ }).catch(()=>{}).finally(()=>clearTimeout(timer))
+}
+
+const narrators={omar:'عمر · ليبيا',iman:'إيمان · ليبيا',device:'صوت الجهاز'};
+const narrator=()=>!azureReady||mode()==='local'?'device':S.narrator||'omar';
+function narrationFor(index,text){
+ const name=index===-1?$('#soundForm [name="narrator"]')?.value:narrator();
+ if(!azureReady||!['omar','iman'].includes(name)||!text)return null;
+ const payload=JSON.stringify({voice:name,text:spokenReply(text,(S.chat[index]?.dialect||S.lang)==='ly')});
+ return {id:payload,url:voiceEndpoint.replace(/transcribe$/,'speak'),options:{method:'POST',body:payload,cache:'no-store',headers:{'Content-Type':'application/json'}}}
+}
+function voiceLabel(name){return name==='omar'?'عمر':name==='iman'?'إيمان':'الجهاز'}
+function previewLabel(msg){
+ const b=$('[data-a="previewVoice"]');if(b)b.innerHTML=icon('speaker')+msg
+}
+A.previewVoice=()=>{
+ const playing=utterance?.index===-1;
+ stopSpeaker();if(playing)return;
+ const sample='أهلاً بيك، سيادة العميد. شن تبي نراجعوا اليوم؟ نبدوا بالتكليفات، ولّا باجتماع غُدوة؟';
+ const result=$('#voiceSampleNote');result.textContent='';
+ speakText(sample,-1,()=>previewLabel('جرّب الصوت'),err=>{previewLabel('جرّب الصوت');result.textContent=err});
+ if(utterance)previewLabel('إيقاف التجربة')
+};
+
+
+// Decode short speech clips on the AudioContext started by the user's tap.
+// Every callback belongs to a specific turn and is discarded after cancel.
+const SpeechAudio=window.AudioContext||window.webkitAudioContext;
+const clipCache=new Map();
+function abortSpeech(token){
+ clearTimeout(token.timeout);
+ token.request?.abort();
+ if(token.output){
+   token.output.onended=null;
+   try{token.output.stop()}catch{}
+   token.output.disconnect()
+ }
+ if(token.privateAudio)token.privateAudio.close().catch(()=>{})
+}
+async function playReply(token,audio,bytes,done){
+ if(token!==utterance)return;
+ const clip=await audio.decodeAudioData(bytes.slice(0));
+ if(token!==utterance)return;
+ if(audio.state!=='running')await audio.resume();
+ if(token!==utterance)return;
+ const source=token.output=audio.createBufferSource();
+ source.buffer=clip;
+ source.connect(audio.destination);
+ clearTimeout(token.timeout);
+ source.onended=()=>{
+   if(token!==utterance)return;
+   source.onended=null;source.disconnect();token.output=null;
+   stopSpeaker();done()
+ };
+ token.timeout=setTimeout(()=>{
+   if(token===utterance){stopSpeaker();if(dialogue)endDialogue('توقّف تشغيل الصوت. جرّب المحادثة من جديد.')}
+ },clip.duration*1000+4500);
+ if(dialogue&&$('#voiceStatus'))$('#voiceStatus').textContent='سَنَد يردّ عليك';
+ source.start()
+}
+function speakText(text,index,done,failed){
+ stopSpeaker();
+ const narration=narrationFor(index,text);
+ const phrased=spokenReply(text,(S.chat[index]?.dialect||S.lang)==='ly');
+ if(!SpeechAudio||!narration)return speakDevice(phrased,index,done,failed);
+ const token=utterance={index,request:new AbortController()};
+ if(dialogue&&$('#voiceStatus'))$('#voiceStatus').textContent='نجهّز الردّ الصوتي…';
+ const b=$('[data-a="readAnswer:'+index+'"]');
+ if(b&&!dialogue){b.innerHTML=icon('stop')+'إيقاف';b.setAttribute('aria-pressed','true')}
+ function fallback(){
+   if(token!==utterance)return;
+   stopSpeaker();
+   if(index===-1)return failed('تعذّر تشغيل العيّنة. جرّب مرّة أخرى.');
+   if(dialogue&&$('#voiceStatus'))$('#voiceStatus').textContent='سَنَد يردّ عليك';
+   const {known,voice}=voiceChoice();
+   if(!speechSupported()||known&&!voice)return failed('تعذّر تشغيل الصوت الليبي. تحقّق من الإنترنت واضغط «استماع».');
+   if(dialogue){
+     const label=$('#hearing');
+     if(label)label.textContent='صوت الجهاز مؤقّتاً · الميكروفون مكتوم'
+   }else sayNote('نعرض الردّ بصوت الجهاز مؤقّتاً.');
+   speakDevice(phrased,index,done,failed)
+ }
+ token.timeout=setTimeout(fallback,14000);
+ try{
+   const audio=dialogue?.audio||(token.privateAudio=new SpeechAudio());
+   audio.resume().catch(fallback);
+   (async()=>{
+     let bytes=clipCache.get(narration.id);
+     if(!bytes){
+       const response=await fetch(narration.url,{...narration.options,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:token.request.signal});
+       if(!response.ok||!response.headers.get('content-type')?.startsWith('audio/'))throw Error('Unavailable');
+       bytes=await response.arrayBuffer();
+       if(token!==utterance)return;
+       if(!bytes.byteLength||bytes.byteLength>1800000)throw Error('Audio size')
+     }
+     await playReply(token,audio,bytes,done);
+     if(token!==utterance)return;
+     if(clipCache.size>=8)clipCache.delete(clipCache.keys().next().value);
+     clipCache.set(narration.id,bytes)
+   })().catch(fallback)
+ }catch{fallback()}
+}
+
 A.readAnswer=i=>{
  if(dialogue)return;
  const playing=utterance?.index===Number(i);stopSpeaker();if(playing||!S.chat[i])return;
@@ -2227,6 +2390,7 @@ A.singleToggle=()=>{
 
 const hints=()=>S.lang==='ly'?['على من الدور في ملف التصريف؟','شن عندي غدوة؟','شن التكليفات المتأخرة؟','اعتمدوا مبلغ الـ٤٨٠ ألف؟','شن صار في الإنارة؟','قداش من قرار نفّذ المجلس؟','شن أكثر شكوى اليوم؟','شن الملفات اللي بلا مسؤول؟']:['من المسؤول عن الخطوة التالية في ملف التصريف؟','ما موعد اجتماع الغد؟','ما التكليفات المتأخرة؟','هل اعتُمد مبلغ ٤٨٠ ألف دينار؟','هل وصل كتاب الإنارة؟','كم قراراً نفّذ المجلس؟','ما أكثر الشكاوى اليوم؟','ما الملفات التي لا مسؤول لها؟'];
 V.voice=()=>{
+ checkNarrators();
  const chosen=mode(),local=chosen==='local',busy=activeVoice,canStop=busy?.stage==='listen',disabled=S.off||busy?'disabled':'';
  const history=S.chat.map((m,i)=>`<div class="msg ${m.me?'me':''}"><div>${m.t}</div>${m.a?'<div class="acts">'+m.a+'</div>':''}<div class="soundRow">${m.me?`<button data-a="editQuery:${i}" ${disabled}>${icon('edit')}تعديل</button>`:`<button data-a="readAnswer:${i}" aria-pressed="false" ${disabled}>${icon('speaker')}استماع</button>${i&&S.chat[i-1].me?`<button data-a="refreshQuery:${i-1}" ${disabled}>${icon('redo')}تحديث الإجابة</button>`:''}`}</div></div>`).join('');
  const prepare=local&&canRecord&&!modelLoaded&&!busy&&!S.off,keyboard=chosen==='keyboard'&&!S.off;
@@ -2238,12 +2402,12 @@ V.voice=()=>{
  return head('اسأل سَنَد','',`<div class="seg" aria-label="لغة الإجابة">${[['ly','بالليبية'],['fs','بالفصحى']].map(([k,t])=>`<button data-a="lang:${k}" aria-pressed="${S.lang===k}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>`)+
  `<div class="voiceGrid"><section class="card chat ${history?'hasChat':''}">
  <div class="soundPanel ${busy?'recording':''} ${live?'inCall':''} ${speaking?'speaking':''}">
- ${live?`<div class="callBar"><span><i></i>محادثة صوتية</span><button data-a="endDialogue">${icon('stop')}إنهاء المحادثة</button></div>`:`<div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>`}
+ ${live?`<div class="callBar"><span><i></i>محادثة صوتية</span><button data-a="endDialogue">${icon('stop')}إنهاء المحادثة</button></div>`:`<div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${chosen==='cloud'&&narrator()!=='device'?narrators[narrator()]:speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>`}
  ${switcher}
  ${prepare?`<div class="recordRow"><button class="localStart" data-a="prepareLocal">${icon('voiceDownload')}تجهيز الصوت على الجهاز</button></div>`:keyboard?'<div class="recordRow"><button class="localStart" data-a="focusQuestion">افتح لوحة المفاتيح</button></div>':`<div class="recordRow">${wave}<button data-a="${speaking?'skipSpeech':'mic'}" class="micb" aria-label="${speaking?'تخطّي الرد':canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop&&!speaking?'disabled':''}>${icon(speaking?'speaker':canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>`}
  ${prepare&&canHost?'<button class="switchCloud" data-a="useCloud">استخدم صوت سَنَد بدون تنزيل</button>':''}
  <strong id="voiceStatus"  role="status">${esc(status)}</strong>
- ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p>${live?(speaking?'<button class="cancelVoice" data-a="skipSpeech">تخطّي الردّ</button>':''):'<button class="cancelVoice" data-a="cancelVoice">إلغاء</button>'}`:`<small>${privacy}</small>${chosen==='cloud'?'<small class="voicePolicy">تُرسل المقاطع إلى Cloudflare. قد يستخدم جهازك خدمة نطق خارجية. للتجربة فقط.</small>':''}`}
+ ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p>${live?(speaking?'<button class="cancelVoice" data-a="skipSpeech">تخطّي الردّ</button>':''):'<button class="cancelVoice" data-a="cancelVoice">إلغاء</button>'}`:`<small>${privacy}</small>${chosen==='cloud'||narrator()!=='device'?`<small class="voicePolicy">${chosen==='cloud'?'يُرسل السؤال الصوتي إلى Cloudflare. ':''}${narrator()==='device'?'قد يستخدم الجهاز خدمة نطق خارجية.':'يُرسل نصّ الردّ إلى Microsoft Azure للنطق.'} للتجربة فقط.</small>`:''}`}
  </div>
  <div role="status" id="voiceNote" ${S.voiceNote?'':'hidden'}>${esc(S.voiceNote||'')}${S.failedSpeech&&!busy&&!S.off?`<div class="voiceChoices">${chosen==='cloud'&&NativeSpeech?btn('جرّب إملاء المتصفّح','useBrowser','soft'):chosen!=='cloud'&&canHost?btn('العودة إلى صوت سَنَد','useCloud','soft'):''}${btn('اكتب أو أملِ سؤالك','focusQuestion','soft')}</div>`:''}</div>
  <div class="msgs" id="msgs" aria-live="polite" ${history?'':'hidden'}>${history}</div>
@@ -2254,6 +2418,10 @@ V.voice=()=>{
 };
 A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="formOffice" id="soundForm">
  <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${availableMode(v)?'':'disabled'}>${t}</option>`).join('')}</select></label>
+ <div class="speakerPicker" ${azureReady?'':'hidden'}><label>صوت الردّ<select name="narrator">${Object.entries(narrators).map(([v,t])=>`<option value="${v}" ${v===narrator()?'selected':''}>${t}</option>`).join('')}</select></label>
+ <button class="btn soft" type="button" data-a="previewVoice">${icon('speaker')}جرّب الصوت</button></div>
+ <small id="voiceSampleNote" role="status"></small>
+ <small ${azureReady?'':'hidden'}>يُرسل نصّ الردّ أو العيّنة عبر Cloudflare إلى Microsoft Azure عند اختيار عمر أو إيمان. اختر «صوت الجهاز» لاستخدام الأصوات المتاحة على هاتفك.</small>
  <div><b>المحادثة الصوتية</b><br>بضغطة واحدة يسمع سَنَد سؤالك ويردّ بصوت عربي ويعود للاستماع. قل «عاود» لتكرار الردّ أو «خلاص» لإنهاء المحادثة. تتوقّف المحادثة عند الخروج أو الصمت، وبعد خمس دقائق كحد أقصى. تفعيل مراجعة النص يحوّل الميكروفون إلى سؤال واحد.</div>
  <div><b>صوت سَنَد</b><br>اسأل بالليبية من غير تنزيل نموذج. نرسل حتى ٢٠ ثانية من الصوت إلى Cloudflare لتحويله إلى نص، وتبقى سجلات التجربة في المتصفّح. يتوقّف التسجيل عند سكون الصوت أو بضغطك على زر الإيقاف. استخدم بيانات تجريبية فقط.</div>
  <div class="note"><b>التعرّف عبر المتصفّح</b><br>قد تعالج خدمة المتصفح الصوت خارج الجهاز. لا تحفظ المنصة التسجيل.</div>
@@ -2262,9 +2430,17 @@ A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="
  <label class="chk"><input type="checkbox" name="speak" ${S.readAloud?'checked':''}>قراءة الردود أيضاً عند الكتابة أو طرح سؤال واحد</label>
  <small>يتوقف توفر الصوت العربي على جهازك وقد تستخدم القراءة خدمة خارجية.</small>
  <button class="btn">حفظ الإعدادات</button></form>`);
- $('#soundForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements;S.speechMode=f.locale.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
+ const form=$('#soundForm'),choice=form.elements.narrator;
+ const refreshVoice=()=>{
+   stopSpeaker();$('#voiceSampleNote').textContent='';
+   const local=form.elements.locale.value==='local';
+   choice.disabled=local;if(local)choice.value='device'
+ };
+ form.elements.locale.onchange=()=>{choice.value=form.elements.locale.value==='local'||!azureReady?'device':S.narrator||'omar';refreshVoice()};
+ choice.onchange=refreshVoice;refreshVoice();
+ form.onsubmit=e=>{e.preventDefault();stopSpeaker();const f=e.target.elements;S.speechMode=f.locale.value;if(azureReady&&S.speechMode!=='local')S.narrator=f.narrator.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
 };
-A.wipeChat=()=>{stopSpeaker();S.chat=[];S.context=null;S.question='';S.voiceNote='';S.failedSpeech=false;render(true)};
+A.wipeChat=()=>{clipCache.clear();stopSpeaker();S.chat=[];S.context=null;S.question='';S.voiceNote='';S.failedSpeech=false;render(true)};
 A.editQuery=i=>{S.question=plain(S.chat[i].t);const input=$('#ask input');input.value=S.question;input.focus();input.select()};
 A.refreshQuery=i=>{if(S.chat[i]?.me){S.context=S.chat[+i+1]?.previous;say(plain(S.chat[i].t))}};
 function alive(r){return r===activeVoice&&S.page==='voice'&&!S.off}
@@ -2470,7 +2646,7 @@ A.mic=()=>{
  if(mode()==='keyboard')return A.focusQuestion();
  if(activeVoice)return stopInput(activeVoice);
  if(conversational()&&!S.question?.trim()){
-   if(voiceChoice().known&&!voiceChoice().voice)return sayNote('لا يوجد صوت عربي على الجهاز. اختر «سؤال واحد» أو أضف صوتاً عربياً من الإعدادات.');
+   if(narrator()==='device'&&voiceChoice().known&&!voiceChoice().voice)return sayNote('لا يوجد صوت عربي على الجهاز. اختر «سؤال واحد» أو أضف صوتاً عربياً من الإعدادات.');
    let audio;
    try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{return sayNote('المحادثة غير متاحة هنا. جرّب «سؤال واحد».')}
    const d=dialogue={audio};
@@ -2480,7 +2656,7 @@ A.mic=()=>{
 };
 function silence(){if(dialogue)endDialogue('',false);stopSpeaker();releaseVoice()}
 for(const name of ['menu','story','step','startTour','doReset','reset','net','go','searchPanel','lang','endTour']){
- const prev=A[name];A[name]=(...args)=>{
+ const prev=A[name];A[name]=(...args)=>{if(name==='doReset')clipCache.clear();
  if(S.page==='voice'){
  const redraw=!!activeVoice;silence();
  if(redraw)render()
@@ -2495,9 +2671,10 @@ document.addEventListener('click',e=>{
    return
  }
  if(!utterance)return;
- if(el&&!el.dataset.a.startsWith('readAnswer:')&&!el.dataset.a.startsWith('say:')&&!el.dataset.a.startsWith('refreshQuery:'))stopSpeaker()
+ if(el&&el.dataset.a!=='previewVoice'&&!el.dataset.a.startsWith('readAnswer:')&&!el.dataset.a.startsWith('say:')&&!el.dataset.a.startsWith('refreshQuery:'))stopSpeaker()
 },true);
 function interruptVoice(){if(S.page!=='voice')return;const redraw=!!activeVoice;silence();if(redraw)render()}
+document.addEventListener('close',()=>{if(utterance?.index===-1)stopSpeaker()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptVoice()});
 window.addEventListener('pagehide',interruptVoice);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeVoice)A.cancelVoice()});
