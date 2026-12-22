@@ -2126,7 +2126,7 @@ function sayNote(t){S.voiceNote=t;const e=$('#voiceNote');if(e){e.textContent=t;
 // own recorder, and no recorder runs while a response is spoken.
 let dialogue=null;
 const speechSupported=()=>!!(reader&&window.SpeechSynthesisUtterance);
-const canConverse=()=>mode()==='cloud'&&(narrator()!=='device'||speechSupported())&&!!(window.AudioContext||window.webkitAudioContext);
+const canConverse=()=>mode()==='cloud'&&((narrator()!=='device'&&S.lang==='ly')||speechSupported())&&!!(window.AudioContext||window.webkitAudioContext);
 const conversational=()=>canConverse()&&!S.singleVoice&&!S.reviewVoice;
 function voiceChoice(){
  const list=reader?.getVoices()||[];
@@ -2210,41 +2210,29 @@ function spokenReply(text,libyan){
  return reply
 }
 
-// A credential-free readiness check. Never send a reply for synthesis unless
-// the service was provisioned and its use was disclosed before the user spoke.
-let azureReady=false,voiceChecked=false;
-function checkNarrators(){
- if(voiceChecked||mode()==='local'||!window.AbortController||!SpeechAudio||S.off)return;
- voiceChecked=true;
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);
- fetch(voiceEndpoint.replace(/transcribe$/,'voices'),{credentials:'omit',signal:ctrl.signal,referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'})
- .then(res=>res.ok?res.json():null)
- .then(info=>{
-   if(info?.available!==true)return;
-   if(dialogue||activeVoice||utterance||$('#soundForm')){voiceChecked=false;return}
-   azureReady=true;
-   if(S.page==='voice'&&!S.off&&!$('#ask input:focus'))render()
- }).catch(()=>{}).finally(()=>clearTimeout(timer))
-}
-
-const narrators={omar:'عمر · ليبيا',iman:'إيمان · ليبيا',device:'صوت الجهاز'};
-const narrator=()=>!azureReady||mode()==='local'?'device':S.narrator||'omar';
+// Each audio file is a spoken summary of one exact demo answer.
+// A change to even one digit must bypass the recording.
+const demoClips=new Map([["ردّ الإدارة الفنّية وصلنا يوم ١٠ ديسمبر، ويبّوا كشف كمّيات محدّث. موظف الوارد ما زال يراجع الربط مع الصادر ٤١٧ لسنة ٢٠٢٦.", "00"], ["الدور تَوّا على موظف الوارد. لازم يتأكّد إنّ الردّ يخصّ الصادر ٤١٧ لسنة ٢٠٢٦.", "01"], ["عندك اجتماع مع وزارة الحكم المحلي يوم الاثنين ١٤ ديسمبر ٢٠٢٦، الساعة ١٠ صباحاً. بنناقشوا مشروع تصريف المياه، تمويل المشروع، مسار الإحالة.", "02"], ["عدد التكليفات المتأخرة ١. إعداد تقرير معاينة طرق المدارس، مكتب المشروعات، ١٠ ديسمبر", "03"], ["تصريف مياه القطاع الشرقي. الـ٤٨٠ ألف دينار تقدير أوّلي. ما فيش في الملف ما يثبت اعتماد المبلغ أو صرفه.", "04"], ["إنارة الشوارع، الصادر ٤٨٨ / ٢٠٢٦. خرج المظروف ولم يصل الوصل. المتابعة عند مكتب الصادر. الموعد ٦ ديسمبر. تجاوز موعد المتابعة.", "05"], ["كملنا ١ من ٣ قرارات، وهي توزيع حاويات النظافة.", "06"], ["في آخر ٢٤ ساعة، رصدنا تجمّع مياه ١٨، انقطاع الإنارة ٩، جمع المخلفات ٦. هاذي إشارات للرصد، مش بلاغات مؤكّدة.", "07"], ["عدد الملفات بلا مسؤول ٢، ترميم سور المقبرة، حدود السوق الشعبي. جلسات العميد السابق لم تُلغَ بعد.", "08"], ["أهلاً سيادة العميد. تبي نراجعوا مهام اليوم أو اجتماع غدوة؟", "09"], ["التكليفات ٢ قيد المتابعة، منها ١ تجاوزت الموعد و١ بانتظار المراجعة. نبدأوا بـإعداد تقرير معاينة طرق المدارس. وزارة الحكم المحلي، غداً الساعة ١٠ صباحاً.", "10"], ["عندنا ٤، إعداد تقرير معاينة طرق المدارس، إنارة الشوارع، تقدير صيانة المدارس، مطابقة ردّ الإدارة الفنية. انتهى الموعد في ١٠ ديسمبر، ولم يقدّم المكتب دليل الإنجاز بعد.", "11"], ["الموجز يعرض ٤٢ معاملة مفتوحة، منها ٦ متأخرة. تتوفّر تفاصيل ١٠ معاملات في هذه التجربة.", "12"], ["عدد الملفات التي تنتظر قراراً ٣، تصريف مياه الأمطار (يلزم تأكيد المطابقة)، إنارة الشوارع، صيانة المدارس.", "13"], ["إعداد تقرير معاينة طرق المدارس، قيد التنفيذ. عند مكتب المشروعات، الموعد ١٠ ديسمبر. انتهى الموعد في ١٠ ديسمبر، ولم يقدّم المكتب دليل الإنجاز بعد.", "14"], ["عدد التكليفات المفتوحة ٢. إعداد تقرير معاينة طرق المدارس، مكتب المشروعات، ١٠ ديسمبر. مراجعة مواقع تجمّع المياه، مكتب الخدمات، ١٤ ديسمبر", "15"], ["عندك اجتماع مع المجلس البلدي يوم الثلاثاء ١٥ ديسمبر ٢٠٢٦، الساعة ٩ صباحاً. بنناقشوا صيانة طرق المدارس، تجهيز فرق الطوارئ للأمطار، توزيع حاويات النظافة.", "16"], ["المشروعات المعروضة هي تصريف مياه القطاع الشرقي، إنارة الشوارع، صيانة المدارس.", "17"], ["القرار ٢٦ بشأن تجهيز فرق الطوارئ للأمطار. حصر المضخات العاملة وتحديد مسؤول كل فريق قبل بدء مناوبات الطوارئ. مكتب الخدمات، الموعد ١٦ ديسمبر. ما زال ما صدرش تكليف.", "18"], ["القرار ٢٤ بشأن صيانة طرق المدارس. إجراء معاينة للطرق المؤدية إلى المدارس وإحالة جدول بالأولويات إلى المجلس. مكتب المشروعات، الموعد ١٠ ديسمبر. التكليف قيد التنفيذ وتجاوز موعده.", "19"], ["صيانة المدارس. التقدير قيد المراجعة، الاعتماد غير موثّق، والمدفوع غير متاح.", "20"], ["عندنا كتابين بنفس الرقم. تقصد سنة كم؟", "21"], ["كتاب ٤١٧ لسنة ٢٠٢٥ يخصّ إنارة الشوارع، وهو مقفل.", "22"], ["عدد المعاملات المتأخرة ٦. أقدمها حدود السوق الشعبي، موعدها ٢٤ نوفمبر. بلا مسؤول.", "23"], ["عن أيّ ملف تسأل؟ اذكر اسم الموضوع أو رقم الكتاب.", "24"], ["ما لقيتش معلومة مؤكّدة على هالسؤال في بيانات التجربة. جرّب اسم الملف أو رقمه.", "25"], ["المساعد للقراءة فقط. راجع الإجراء واعتمده بنفسك من الشاشة المختصة.", "26"], ["في آخر ٢٤ ساعة، رصدنا جمع المخلفات ٦. هاذي إشارات للرصد، مش بلاغات مؤكّدة.", "27"], ["صيانة المدارس، الصادر ٤٥٢ / ٢٠٢٦. تقدير دون بند صرف. المتابعة عند الإدارة المالية. الموعد ٨ ديسمبر. تجاوز موعد المتابعة.", "28"], ["في آخر ٢٤ ساعة، رصدنا انقطاع الإنارة ٩. هاذي إشارات للرصد، مش بلاغات مؤكّدة.", "29"], ["في آخر ٢٤ ساعة، رصدنا تجمّع مياه ١٨. هاذي إشارات للرصد، مش بلاغات مؤكّدة.", "30"], ["إنارة الشوارع. التقدير غير متاح، الاعتماد غير متاح، والمدفوع غير متاح.", "31"], ["القرار ٢١ بشأن توزيع حاويات النظافة. توثيق مواقع الحاويات الجديدة وعرض محضر التسليم على مكتب المتابعة. مكتب الخدمات، الموعد ١١ ديسمبر. التكليف مكتمل.", "32"], ["مراجعة مواقع تجمّع المياه، بانتظار المراجعة. عند مكتب الخدمات، الموعد ١٤ ديسمبر. إفادة المكتب «كشف المعاينة رقم ١٦. حُدّدت ثلاث نقاط لتنظيف المصارف في القطاع الشرقي.»", "33"], ["عدد التكليفات بانتظار المراجعة ١. مراجعة مواقع تجمّع المياه، مكتب الخدمات، ١٤ ديسمبر", "34"], ["كملنا ١ من ٣ قرارات، وما زال قيد المتابعة صيانة طرق المدارس، تجهيز فرق الطوارئ للأمطار.", "35"], ["ترميم سور المقبرة، الصادر ٣٩٨ / ٢٠٢٦. طلب رسم توضيحي. ما تعيّنش مسؤول للملف. الموعد ٣٠ نوفمبر. تجاوز موعد المتابعة.", "36"], ["لم يُسجَّل إجراء في هذه الجلسة بعد.", "37"], ["عدد التكليفات غير المعتمدة ٠.", "38"], ["عدد التكليفات المكتملة ١. تسليم حاويات النظافة، مكتب الخدمات، ١١ ديسمبر", "39"], ["استلمت الوزارة الكتاب يوم ١٥ أكتوبر وأحالته للإدارة الفنية يوم ٢٢ أكتوبر. لا يوجد وصل مستقل يحدّد متى استلمته الإدارة.", "40"], ["لا يظهر اجتماع في الموعد المذكور ضمن جدول التجربة.", "41"], ["في آخر ٢٤ ساعة، رصدنا تجمّع مياه ١٨، انقطاع الإنارة ٩، جمع المخلفات ٦. في اليوم السابق ٧ لموضوع تجمّع مياه. هاذي إشارات للرصد، مش بلاغات مؤكّدة.", "42"], ["الدور تَوّا على مكتب الصادر.", "43"], ["الدور تَوّا على الإدارة المالية.", "44"], ["توا الملف ما عنداش مسؤول محدّد.", "45"], ["عن أي مشروع تسأل؟ لا يظهر إجمالي ميزانية البلدية في البيانات المتاحة.", "46"], ["تكرر ذكر القطاع الشرقي. لا تكفي المنشورات لتحديد السبب أو ربطه بالمشروع. طلب معاينة ميدانية ومقارنتها ببلاغات البلدية.", "47"], ["ردّ الإدارة الفنّية وصلنا يوم ١٠ ديسمبر، ويبّوا كشف كمّيات محدّث. تأكّد الربط، وتوا نستنّوا في اعتماد التكليف. الدور على مكتب العميد. الموعد ١٥ ديسمبر (مقترح).", "48"], ["الدور تَوّا على مكتب العميد.", "49"], ["عدد الملفات التي تنتظر قراراً ٣، تصريف مياه الأمطار، إنارة الشوارع، صيانة المدارس.", "50"], ["عندنا ٣، إعداد تقرير معاينة طرق المدارس، إنارة الشوارع، تقدير صيانة المدارس. انتهى الموعد في ١٠ ديسمبر، ولم يقدّم المكتب دليل الإنجاز بعد.", "51"], ["إنارة الشوارع، الصادر ٤٨٨ / ٢٠٢٦. ورد الوصل ١٢٤. ننتظر موافقة الجهة.. المتابعة عند مكتب الصادر. الموعد يُحدّد لاحقاً.", "52"]]);
+const narrators={sanad:'سَنَد · ليبيا',device:'صوت الجهاز'};
+const canPlayClips=()=>!!(SpeechAudio&&window.AbortController);
+const narrator=()=>mode()==='local'||!canPlayClips()?'device':S.narrator||'sanad';
 function narrationFor(index,text){
- const name=index===-1?$('#soundForm [name="narrator"]')?.value:narrator();
- if(!azureReady||!['omar','iman'].includes(name)||!text)return null;
- const payload=JSON.stringify({voice:name,text:spokenReply(text,(S.chat[index]?.dialect||S.lang)==='ly')});
- return {id:payload,url:voiceEndpoint.replace(/transcribe$/,'speak'),options:{method:'POST',body:payload,cache:'no-store',headers:{'Content-Type':'application/json'}}}
+ const preview=index===-1;
+ const name=preview?($('#soundForm [name="narrator"]')?.value||narrator()):narrator();
+ if(name!=='sanad'||(!preview&&(S.chat[index]?.dialect||S.lang)!=='ly'))return null;
+ const id=preview?'09':demoClips.get(text.trim());
+ return id?{id,url:voiceEndpoint.replace(/transcribe$/,'clips/ly-v1/'+id+'.mp3')}:null
 }
-function voiceLabel(name){return name==='omar'?'عمر':name==='iman'?'إيمان':'الجهاز'}
 function previewLabel(msg){
- const b=$('[data-a="previewVoice"]');if(b)b.innerHTML=icon('speaker')+msg
+ const b=$('#soundForm [data-a="previewVoice"]')||$('[data-a="previewVoice"]');if(b)b.innerHTML=icon('speaker')+msg
 }
 A.previewVoice=()=>{
+ if(dialogue||activeVoice||S.off)return;
  const playing=utterance?.index===-1;
  stopSpeaker();if(playing)return;
- const sample='أهلاً بيك، سيادة العميد. شن تبي نراجعوا اليوم؟ نبدوا بالتكليفات، ولّا باجتماع غُدوة؟';
- const result=$('#voiceSampleNote');result.textContent='';
- speakText(sample,-1,()=>previewLabel('جرّب الصوت'),err=>{previewLabel('جرّب الصوت');result.textContent=err});
+ const sample='أهلاً بيك سيادة العميد. شِن تِبّي نراجعوا اليوم؟ المهام، ولّا اجتماع غُدوة؟';
+ const result=$('#voiceSampleNote');if(result)result.textContent='';else sayNote('');
+ speakText(sample,-1,()=>previewLabel('جرّب الصوت'),err=>{previewLabel('جرّب الصوت');if(result)result.textContent=err;else sayNote(err)});
  if(utterance)previewLabel('إيقاف التجربة')
 };
 
@@ -2288,7 +2276,13 @@ function speakText(text,index,done,failed){
  stopSpeaker();
  const narration=narrationFor(index,text);
  const phrased=spokenReply(text,(S.chat[index]?.dialect||S.lang)==='ly');
- if(!SpeechAudio||!narration)return speakDevice(phrased,index,done,failed);
+ if(!narration){
+   if(index!==-1&&narrator()==='sanad'){
+     if(dialogue&&$('#hearing'))$('#hearing').textContent='صوت الجهاز · الميكروفون مكتوم';
+     else sayNote('الردّ هذا بصوت الجهاز.')
+   }
+   return speakDevice(phrased,index,done,failed)
+ }
  const token=utterance={index,request:new AbortController()};
  if(dialogue&&$('#voiceStatus'))$('#voiceStatus').textContent='نجهّز الردّ الصوتي…';
  const b=$('[data-a="readAnswer:'+index+'"]');
@@ -2313,7 +2307,7 @@ function speakText(text,index,done,failed){
    (async()=>{
      let bytes=clipCache.get(narration.id);
      if(!bytes){
-       const response=await fetch(narration.url,{...narration.options,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:token.request.signal});
+       const response=await fetch(narration.url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:token.request.signal});
        if(!response.ok||!response.headers.get('content-type')?.startsWith('audio/'))throw Error('Unavailable');
        bytes=await response.arrayBuffer();
        if(token!==utterance)return;
@@ -2390,7 +2384,7 @@ A.singleToggle=()=>{
 
 const hints=()=>S.lang==='ly'?['على من الدور في ملف التصريف؟','شن عندي غدوة؟','شن التكليفات المتأخرة؟','اعتمدوا مبلغ الـ٤٨٠ ألف؟','شن صار في الإنارة؟','قداش من قرار نفّذ المجلس؟','شن أكثر شكوى اليوم؟','شن الملفات اللي بلا مسؤول؟']:['من المسؤول عن الخطوة التالية في ملف التصريف؟','ما موعد اجتماع الغد؟','ما التكليفات المتأخرة؟','هل اعتُمد مبلغ ٤٨٠ ألف دينار؟','هل وصل كتاب الإنارة؟','كم قراراً نفّذ المجلس؟','ما أكثر الشكاوى اليوم؟','ما الملفات التي لا مسؤول لها؟'];
 V.voice=()=>{
- checkNarrators();
+
  const chosen=mode(),local=chosen==='local',busy=activeVoice,canStop=busy?.stage==='listen',disabled=S.off||busy?'disabled':'';
  const history=S.chat.map((m,i)=>`<div class="msg ${m.me?'me':''}"><div>${m.t}</div>${m.a?'<div class="acts">'+m.a+'</div>':''}<div class="soundRow">${m.me?`<button data-a="editQuery:${i}" ${disabled}>${icon('edit')}تعديل</button>`:`<button data-a="readAnswer:${i}" aria-pressed="false" ${disabled}>${icon('speaker')}استماع</button>${i&&S.chat[i-1].me?`<button data-a="refreshQuery:${i-1}" ${disabled}>${icon('redo')}تحديث الإجابة</button>`:''}`}</div></div>`).join('');
  const prepare=local&&canRecord&&!modelLoaded&&!busy&&!S.off,keyboard=chosen==='keyboard'&&!S.off;
@@ -2402,12 +2396,12 @@ V.voice=()=>{
  return head('اسأل سَنَد','',`<div class="seg" aria-label="لغة الإجابة">${[['ly','بالليبية'],['fs','بالفصحى']].map(([k,t])=>`<button data-a="lang:${k}" aria-pressed="${S.lang===k}" ${busy?'disabled':''}>${t}</button>`).join('')}</div>`)+
  `<div class="voiceGrid"><section class="card chat ${history?'hasChat':''}">
  <div class="soundPanel ${busy?'recording':''} ${live?'inCall':''} ${speaking?'speaking':''}">
- ${live?`<div class="callBar"><span><i></i>محادثة صوتية</span><button data-a="endDialogue">${icon('stop')}إنهاء المحادثة</button></div>`:`<div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${chosen==='cloud'&&narrator()!=='device'?narrators[narrator()]:speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:'<span>بيانات تجريبية</span>'}</div>`}
+ ${live?`<div class="callBar"><span><i></i>محادثة صوتية</span><button data-a="endDialogue">${icon('stop')}إنهاء المحادثة</button></div>`:`<div class="audioTools"><button data-a="soundSetup" ${busy?'disabled':''}>${icon('settings')}${chosen==='cloud'&&narrator()!=='device'&&S.lang==='ly'?narrators[narrator()]:speechModes.find(a=>a[0]===chosen)[1]}</button>${history?`<button data-a="wipeChat" ${busy?'disabled':''}>مسح المحادثة</button>`:!busy&&!S.off&&S.lang==='ly'&&narrator()==='sanad'?`<button data-a="previewVoice">${icon('speaker')}جرّب الصوت</button>`:'<span>بيانات تجريبية</span>'}</div>`}
  ${switcher}
  ${prepare?`<div class="recordRow"><button class="localStart" data-a="prepareLocal">${icon('voiceDownload')}تجهيز الصوت على الجهاز</button></div>`:keyboard?'<div class="recordRow"><button class="localStart" data-a="focusQuestion">افتح لوحة المفاتيح</button></div>':`<div class="recordRow">${wave}<button data-a="${speaking?'skipSpeech':'mic'}" class="micb" aria-label="${speaking?'تخطّي الرد':canStop?'إنهاء السؤال':status}" aria-pressed="${!!canStop}" ${S.off||busy&&!canStop&&!speaking?'disabled':''}>${icon(speaking?'speaker':canStop?'stop':busy?'voice':'mic')}</button>${wave}</div>`}
  ${prepare&&canHost?'<button class="switchCloud" data-a="useCloud">استخدم صوت سَنَد بدون تنزيل</button>':''}
  <strong id="voiceStatus"  role="status">${esc(status)}</strong>
- ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p>${live?(speaking?'<button class="cancelVoice" data-a="skipSpeech">تخطّي الردّ</button>':''):'<button class="cancelVoice" data-a="cancelVoice">إلغاء</button>'}`:`<small>${privacy}</small>${chosen==='cloud'||narrator()!=='device'?`<small class="voicePolicy">${chosen==='cloud'?'يُرسل السؤال الصوتي إلى Cloudflare. ':''}${narrator()==='device'?'قد يستخدم الجهاز خدمة نطق خارجية.':'يُرسل نصّ الردّ إلى Microsoft Azure للنطق.'} للتجربة فقط.</small>`:''}`}
+ ${busy?`<p id="hearing" dir="auto">${esc(busy.partial||'')}</p>${live?(speaking?'<button class="cancelVoice" data-a="skipSpeech">تخطّي الردّ</button>':''):'<button class="cancelVoice" data-a="cancelVoice">إلغاء</button>'}`:`<small>${privacy}</small>${chosen==='cloud'||narrator()!=='device'?`<small class="voicePolicy">${chosen==='cloud'?'يُرسل السؤال الصوتي إلى Cloudflare. ':''}${narrator()==='device'||S.lang!=='ly'?'قد يستخدم الجهاز خدمة نطق خارجية.':'صوت ليبي مُولّد للأمثلة، وصوت الجهاز لباقي الردود.'} للتجربة فقط.</small>`:''}`}
  </div>
  <div role="status" id="voiceNote" ${S.voiceNote?'':'hidden'}>${esc(S.voiceNote||'')}${S.failedSpeech&&!busy&&!S.off?`<div class="voiceChoices">${chosen==='cloud'&&NativeSpeech?btn('جرّب إملاء المتصفّح','useBrowser','soft'):chosen!=='cloud'&&canHost?btn('العودة إلى صوت سَنَد','useCloud','soft'):''}${btn('اكتب أو أملِ سؤالك','focusQuestion','soft')}</div>`:''}</div>
  <div class="msgs" id="msgs" aria-live="polite" ${history?'':'hidden'}>${history}</div>
@@ -2418,10 +2412,10 @@ V.voice=()=>{
 };
 A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="formOffice" id="soundForm">
  <label>طريقة التعرّف على الكلام<select name="locale">${speechModes.map(([v,t])=>`<option ${mode()===v?'selected':''} value="${v}" ${availableMode(v)?'':'disabled'}>${t}</option>`).join('')}</select></label>
- <div class="speakerPicker" ${azureReady?'':'hidden'}><label>صوت الردّ<select name="narrator">${Object.entries(narrators).map(([v,t])=>`<option value="${v}" ${v===narrator()?'selected':''}>${t}</option>`).join('')}</select></label>
+ <div class="speakerPicker" ${canPlayClips()?'':'hidden'}><label>صوت الردّ<select name="narrator">${Object.entries(narrators).map(([v,t])=>`<option value="${v}" ${v===narrator()?'selected':''}>${t}</option>`).join('')}</select></label>
  <button class="btn soft" type="button" data-a="previewVoice">${icon('speaker')}جرّب الصوت</button></div>
  <small id="voiceSampleNote" role="status"></small>
- <small ${azureReady?'':'hidden'}>يُرسل نصّ الردّ أو العيّنة عبر Cloudflare إلى Microsoft Azure عند اختيار عمر أو إيمان. اختر «صوت الجهاز» لاستخدام الأصوات المتاحة على هاتفك.</small>
+ <small ${canPlayClips()?'':'hidden'}>صوت سَنَد الليبي مُولّد مسبقاً. نحمّل مقطعاً قصيراً يلخّص الردّ المطابق. عند تغيّر الإجابة أو اختيار الفصحى أو تعذّر التحميل، نستخدم صوت الجهاز إن توفّر.</small>
  <div><b>المحادثة الصوتية</b><br>بضغطة واحدة يسمع سَنَد سؤالك ويردّ بصوت عربي ويعود للاستماع. قل «عاود» لتكرار الردّ أو «خلاص» لإنهاء المحادثة. تتوقّف المحادثة عند الخروج أو الصمت، وبعد خمس دقائق كحد أقصى. تفعيل مراجعة النص يحوّل الميكروفون إلى سؤال واحد.</div>
  <div><b>صوت سَنَد</b><br>اسأل بالليبية من غير تنزيل نموذج. نرسل حتى ٢٠ ثانية من الصوت إلى Cloudflare لتحويله إلى نص، وتبقى سجلات التجربة في المتصفّح. يتوقّف التسجيل عند سكون الصوت أو بضغطك على زر الإيقاف. استخدم بيانات تجريبية فقط.</div>
  <div class="note"><b>التعرّف عبر المتصفّح</b><br>قد تعالج خدمة المتصفح الصوت خارج الجهاز. لا تحفظ المنصة التسجيل.</div>
@@ -2436,9 +2430,9 @@ A.soundSetup=()=>{stopSpeaker();open_('إعدادات الصوت',`<form class="
    const local=form.elements.locale.value==='local';
    choice.disabled=local;if(local)choice.value='device'
  };
- form.elements.locale.onchange=()=>{choice.value=form.elements.locale.value==='local'||!azureReady?'device':S.narrator||'omar';refreshVoice()};
+ form.elements.locale.onchange=()=>{choice.value=form.elements.locale.value==='local'||!canPlayClips()?'device':S.narrator||'sanad';refreshVoice()};
  choice.onchange=refreshVoice;refreshVoice();
- form.onsubmit=e=>{e.preventDefault();stopSpeaker();const f=e.target.elements;S.speechMode=f.locale.value;if(azureReady&&S.speechMode!=='local')S.narrator=f.narrator.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
+ form.onsubmit=e=>{e.preventDefault();stopSpeaker();const f=e.target.elements;S.speechMode=f.locale.value;if(canPlayClips()&&S.speechMode!=='local')S.narrator=f.narrator.value;S.failedSpeech=false;S.reviewVoice=f.review.checked;S.readAloud=f.speak.checked;S.voiceNote='';closeD();render()}
 };
 A.wipeChat=()=>{clipCache.clear();stopSpeaker();S.chat=[];S.context=null;S.question='';S.voiceNote='';S.failedSpeech=false;render(true)};
 A.editQuery=i=>{S.question=plain(S.chat[i].t);const input=$('#ask input');input.value=S.question;input.focus();input.select()};
@@ -2586,7 +2580,7 @@ async function cloudInput(r,samples){
  const controller=r.controller=new AbortController();
  r.deadline=setTimeout(()=>controller.abort(),25000);
  try{
- const response=await fetch(voiceEndpoint,{method:'POST',body:pcm.buffer,headers:{'Content-Type':'application/octet-stream'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:controller.signal});
+ const response=await fetch(voiceEndpoint,{method:'POST',body:pcm.buffer,headers:{'Content-Type':'application/octet-stream'},credentials:'omit',referrerPolicy:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});
  if(response.status===429)return finishVoice(r,'','وصلنا لحدّ الأسئلة في الدقيقة. جرّب بعد دقيقة أو اكتب سؤالك.');
  if(!response.ok)throw Error();
  const result=await response.json();
@@ -2646,7 +2640,7 @@ A.mic=()=>{
  if(mode()==='keyboard')return A.focusQuestion();
  if(activeVoice)return stopInput(activeVoice);
  if(conversational()&&!S.question?.trim()){
-   if(narrator()==='device'&&voiceChoice().known&&!voiceChoice().voice)return sayNote('لا يوجد صوت عربي على الجهاز. اختر «سؤال واحد» أو أضف صوتاً عربياً من الإعدادات.');
+   if((narrator()==='device'||S.lang!=='ly')&&(!speechSupported()||voiceChoice().known&&!voiceChoice().voice))return sayNote('لا يوجد صوت عربي على الجهاز. اختر «سؤال واحد» أو أضف صوتاً عربياً من الإعدادات.');
    let audio;
    try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{return sayNote('المحادثة غير متاحة هنا. جرّب «سؤال واحد».')}
    const d=dialogue={audio};
